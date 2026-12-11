@@ -138,14 +138,17 @@
     .question-card { background: white; border-radius: 12px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
     .q-badge-box { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 3px 12px; border-radius: 8px; font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; }
     .q-text-content { font-weight: 700; font-size: 1rem; color: var(--text); line-height: 1.45; margin-bottom: 10px; }
+    .q-text-content svg, .exp-box svg { max-width: 100%; height: auto; display: block; margin-top: 8px; }
     .passage-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.94rem; line-height: 1.6; color: #92400e; }
 
     .fig-box { width: 100%; border: 2px solid #cbd5e1; background: #fff; display: flex; align-items: center; justify-content: center; margin: 8px auto; border-radius: 10px; overflow: hidden; padding: 8px; }
-    .fig-box img { max-width: 100%; height: auto; max-height: 420px; object-fit: contain; display: block; }
+    .fig-box img, .fig-box svg { max-width: 100%; height: auto; max-height: 420px; object-fit: contain; display: block; }
 
     .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .opt-label { display: flex; align-items: center; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; background: #fff; font-size: 0.95rem; }
     .opt-label input { margin-right: 11px; width: 18px; height: 18px; accent-color: var(--secondary); flex-shrink: 0; }
+    .opt-content { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; flex: 1; }
+    .opt-content svg { max-width: 100%; height: auto; flex-shrink: 0; vertical-align: middle; }
 
     .exp-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 0.92rem; line-height: 1.5; color: #1e3a8a; }
 
@@ -752,6 +755,63 @@
       .replace(/'/g, "&#39;");
   }
 
+  const SAFE_RICH_TAGS = new Set([
+    "div", "span", "b", "strong", "i", "em", "u", "sub", "sup", "br", "p",
+    "svg", "g", "rect", "circle", "ellipse", "line", "polygon", "polyline", "path", "text", "tspan"
+  ]);
+  const DROP_SUBTREE_TAGS = new Set(["script", "style", "iframe", "object", "embed", "foreignobject", "noscript"]);
+  const SAFE_RICH_ATTRS = new Set([
+    "style", "xmlns", "width", "height", "viewbox",
+    "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry",
+    "d", "points", "fill", "stroke", "stroke-width", "stroke-dasharray",
+    "stroke-linecap", "stroke-linejoin", "transform", "font-size", "font-weight",
+    "font-family", "text-anchor", "dominant-baseline", "dx", "dy",
+    "opacity", "fill-opacity", "stroke-opacity"
+  ]);
+  const VOID_HTML_TAGS = new Set(["br"]);
+  let _richDomParser = null;
+
+  function renderSafeRichHtml(str) {
+    const val = toEnglishDigits(str);
+    if (!/<[a-z]/i.test(val)) return escapeHtml(val);
+    try {
+      if (!_richDomParser) _richDomParser = new DOMParser();
+      const doc = _richDomParser.parseFromString(val, "text/html");
+      const serializeNode = (node) => {
+        if (node.nodeType === 3) return escapeHtml(node.nodeValue || "");
+        if (node.nodeType !== 1) return "";
+        const tag = (node.tagName || "").toLowerCase();
+        if (DROP_SUBTREE_TAGS.has(tag)) return "";
+        let childrenHtml = "";
+        for (let i = 0; i < node.childNodes.length; i++) {
+          childrenHtml += serializeNode(node.childNodes[i]);
+        }
+        if (!SAFE_RICH_TAGS.has(tag)) return childrenHtml;
+        let attrsHtml = "";
+        for (let i = 0; i < node.attributes.length; i++) {
+          const attr = node.attributes[i];
+          const rawName = (attr.name || "").toLowerCase();
+          if (!SAFE_RICH_ATTRS.has(rawName)) continue;
+          const attrVal = toEnglishDigits(attr.value || "");
+          if (rawName === "style" && /expression\s*\(|url\s*\(|javascript:|vbscript:|@import|-moz-binding/i.test(attrVal)) {
+            continue;
+          }
+          const outName = rawName === "viewbox" ? "viewBox" : rawName;
+          attrsHtml += ` ${outName}="${escapeHtml(attrVal)}"`;
+        }
+        if (VOID_HTML_TAGS.has(tag)) return `<${tag}${attrsHtml}>`;
+        return `<${tag}${attrsHtml}>${childrenHtml}</${tag}>`;
+      };
+      let out = "";
+      for (let i = 0; i < doc.body.childNodes.length; i++) {
+        out += serializeNode(doc.body.childNodes[i]);
+      }
+      return out;
+    } catch (_) {
+      return escapeHtml(val);
+    }
+  }
+
   function showToast(msg, duration = 2600) {
     const toast = document.getElementById("appToast");
     if (!toast) return;
@@ -1146,7 +1206,7 @@
     if (loadedExams[testId]) return loadedExams[testId];
     const meta = EXAM_SCHEDULE.find(t => t.id === testId);
     if (!meta) throw new Error("चाचणी आढळली नाही.");
-    const res = await fetch(`${meta.file}?v=3`, { cache: "default" });
+    const res = await fetch(`${meta.file}?v=4`, { cache: "default" });
     if (!res.ok) throw new Error("प्रश्नपत्रिका फाईल सापडली नाही.");
     const data = await res.json();
     loadedExams[testId] = data;
@@ -1395,7 +1455,7 @@
       let figHtml = "";
       if (q.problemFig) {
         const isImg = q.problemFig.startsWith("http") || q.problemFig.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(q.problemFig);
-        figHtml = `<div class="fig-box">${isImg ? `<img src="${q.problemFig}" loading="lazy" alt="प्रश्न आकृती">` : escapeHtml(q.problemFig)}</div>`;
+        figHtml = `<div class="fig-box">${isImg ? `<img src="${q.problemFig}" loading="lazy" alt="प्रश्न आकृती">` : renderSafeRichHtml(q.problemFig)}</div>`;
       }
 
       let opts = '<div class="options-grid">';
@@ -1403,13 +1463,15 @@
       q.options.forEach((opt, idx) => {
         const isSel = recordedChoices[q.id] === idx ? "checked" : "";
         const isImg = opt.startsWith("http") || opt.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(opt);
-        const optDisplay = isImg ? `<img src="${opt}" loading="lazy" style="max-height:46px; object-fit:contain;">` : `<span><b>(${examOptLetters[idx] || (idx + 1)})</b> ${escapeHtml(opt)}</span>`;
+        const optDisplay = isImg
+          ? `<img src="${opt}" loading="lazy" style="max-height:46px; object-fit:contain;">`
+          : `<span class="opt-content"><b>(${examOptLetters[idx] || (idx + 1)})</b> ${renderSafeRichHtml(opt)}</span>`;
         opts += `<label class="opt-label"><input type="radio" name="q_${q.id}" value="${idx}" ${isSel} onchange="markAnswer(${q.id}, ${idx})">${optDisplay}</label>`;
       });
       opts += '</div>';
 
       const cleanText = (q.text || "").replace(/^(प्रश्न|Question)\s*\d+[\s\.:\-\)]*/gi, "").trim() || q.text || "";
-      qDiv.innerHTML = `${pText}<div class="q-badge-box">प्रश्न ${q.id}</div><div class="q-text-content">${escapeHtml(cleanText)}</div>${figHtml}${opts}`;
+      qDiv.innerHTML = `${pText}<div class="q-badge-box">प्रश्न ${q.id}</div><div class="q-text-content">${renderSafeRichHtml(cleanText)}</div>${figHtml}${opts}`;
       frag.appendChild(qDiv);
     });
     container.appendChild(frag);
@@ -1680,7 +1742,7 @@
       let figHtml = "";
       if (q.problemFig) {
         const isImg = q.problemFig.startsWith("http") || q.problemFig.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(q.problemFig);
-        figHtml = `<div class="fig-box">${isImg ? `<img src="${q.problemFig}" loading="lazy" alt="प्रश्न आकृती">` : escapeHtml(q.problemFig)}</div>`;
+        figHtml = `<div class="fig-box">${isImg ? `<img src="${q.problemFig}" loading="lazy" alt="प्रश्न आकृती">` : renderSafeRichHtml(q.problemFig)}</div>`;
       }
 
       const studentChoice = recordedChoices[q.id];
@@ -1705,7 +1767,9 @@
           badge = ` <b style="color:${tagColor}; margin-left:6px;">[तुमचे उत्तर]</b>` + badge;
         }
         const isImg = opt.startsWith("http") || opt.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(opt);
-        const optDisplay = isImg ? `<img src="${opt}" loading="lazy" style="max-height:42px; object-fit:contain;">` : `<span><b>(${optLetters[idx] || (idx+1)})</b> ${escapeHtml(opt)}</span>`;
+        const optDisplay = isImg
+          ? `<img src="${opt}" loading="lazy" style="max-height:42px; object-fit:contain;">`
+          : `<span class="opt-content"><b>(${optLetters[idx] || (idx+1)})</b> ${renderSafeRichHtml(opt)}</span>`;
         optsGrid += `<div class="opt-label ${optClass}">${optDisplay}${badge}</div>`;
       });
       optsGrid += '</div>';
@@ -1717,10 +1781,10 @@
           <div class="q-badge-box" style="margin-bottom:0;">प्रश्न ${q.id}</div>
           ${statusBadge}
         </div>
-        <div class="q-text-content">${escapeHtml(cleanText)}</div>
+        <div class="q-text-content">${renderSafeRichHtml(cleanText)}</div>
         ${figHtml}
         ${optsGrid}
-        <div class="exp-box">💡 <b>स्पष्टीकरण:</b> ${escapeHtml(q.exp)}</div>
+        <div class="exp-box">💡 <b>स्पष्टीकरण:</b> ${renderSafeRichHtml(q.exp)}</div>
       `;
       frag.appendChild(qDiv);
     });
