@@ -1,0 +1,187 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Hardened Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isBoundedListQuery() {
+      return request.query.limit == null || request.query.limit <= 500;
+    }
+
+    function isValidConfig(data) {
+      return data.keys().hasAll(['updatedAt']) &&
+        data.keys().hasOnly(['t1', 't2', 't3', 't4', 't5', 'updatedAt']) &&
+        (!('t1' in data) || data.t1 is bool) &&
+        (!('t2' in data) || data.t2 is bool) &&
+        (!('t3' in data) || data.t3 is bool) &&
+        (!('t4' in data) || data.t4 is bool) &&
+        (!('t5' in data) || data.t5 is bool) &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidStudentFields(data) {
+      return data.u is string &&
+        data.u.size() == 11 &&
+        data.u.matches('^[0-9]{11}$') &&
+        data.n is string &&
+        data.n.size() >= 3 &&
+        data.n.size() <= 100 &&
+        data.t is string &&
+        data.t.size() >= 2 &&
+        data.t.size() <= 40;
+    }
+
+    function isValidStudentCreate(data) {
+      return data.keys().hasAll(['u', 'n', 't', 'createdAt']) &&
+        data.keys().hasOnly(['u', 'n', 't', 'createdAt']) &&
+        isValidStudentFields(data) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    function isValidResult(data) {
+      return data.keys().hasAll(['u', 'n', 't', 's', 'm', 'p', 'pNum', 'st', 'et', 'd', 'createdAt']) &&
+        data.keys().hasOnly(['u', 'n', 't', 's', 'm', 'p', 'pNum', 'st', 'et', 'd', 'createdAt']) &&
+        data.u is string &&
+        data.u.size() == 11 &&
+        data.u.matches('^[0-9]{11}$') &&
+        data.n is string &&
+        data.n.size() >= 3 &&
+        data.n.size() <= 100 &&
+        data.t is string &&
+        data.t.size() >= 2 &&
+        data.t.size() <= 40 &&
+        data.s is number &&
+        data.s >= 0 &&
+        data.s <= 500 &&
+        data.m is number &&
+        data.m >= 1 &&
+        data.m <= 500 &&
+        data.s <= data.m &&
+        data.p is string &&
+        data.p.size() >= 1 &&
+        data.p.size() <= 10 &&
+        data.pNum is number &&
+        data.pNum >= 0 &&
+        data.pNum <= 100 &&
+        data.st is string &&
+        data.st.size() >= 1 &&
+        data.st.size() <= 30 &&
+        data.et is string &&
+        data.et.size() >= 1 &&
+        data.et.size() <= 30 &&
+        data.d is number &&
+        data.d >= 1 &&
+        data.d <= 21600 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    function isValidComment(data) {
+      return data.keys().hasAll(['u', 'n', 't', 'tt', 'f', 'createdAt']) &&
+        data.keys().hasOnly(['u', 'n', 't', 'tt', 'f', 'createdAt']) &&
+        data.u is string &&
+        data.u.size() == 11 &&
+        data.u.matches('^[0-9]{11}$') &&
+        data.n is string &&
+        data.n.size() >= 2 &&
+        data.n.size() <= 100 &&
+        data.t is string &&
+        data.t.size() >= 2 &&
+        data.t.size() <= 40 &&
+        data.tt is string &&
+        data.tt.size() >= 2 &&
+        data.tt.size() <= 120 &&
+        data.f is string &&
+        data.f.size() >= 1 &&
+        data.f.size() <= 600 &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // 3. Startup Connection Health Sentinel
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // 4. Global Test Lock Config
+    match /config/{configId} {
+      allow get: if configId == 'unlocked_tests';
+      allow list: if false;
+      allow create, update: if configId == 'unlocked_tests' && isValidConfig(incoming());
+      allow delete: if false;
+    }
+
+    // 5. Registered Students (Write-Once Schema Validated, Bounded Queries)
+    match /students/{studentId} {
+      allow get: if isValidId(studentId);
+      allow list: if isBoundedListQuery();
+      allow create: if isValidId(studentId) && isValidStudentCreate(incoming());
+      allow update: if false;
+      allow delete: if isValidId(studentId);
+    }
+
+    // 6. Per-Test Results (Tests 1-5, Immutable Write-Once, Bounded Queries)
+    match /results_t1/{resultId} {
+      allow get: if isValidId(resultId);
+      allow list: if isBoundedListQuery();
+      allow create: if isValidId(resultId) && isValidResult(incoming());
+      allow update: if false;
+      allow delete: if isValidId(resultId);
+    }
+
+    match /results_t2/{resultId} {
+      allow get: if isValidId(resultId);
+      allow list: if isBoundedListQuery();
+      allow create: if isValidId(resultId) && isValidResult(incoming());
+      allow update: if false;
+      allow delete: if isValidId(resultId);
+    }
+
+    match /results_t3/{resultId} {
+      allow get: if isValidId(resultId);
+      allow list: if isBoundedListQuery();
+      allow create: if isValidId(resultId) && isValidResult(incoming());
+      allow update: if false;
+      allow delete: if isValidId(resultId);
+    }
+
+    match /results_t4/{resultId} {
+      allow get: if isValidId(resultId);
+      allow list: if isBoundedListQuery();
+      allow create: if isValidId(resultId) && isValidResult(incoming());
+      allow update: if false;
+      allow delete: if isValidId(resultId);
+    }
+
+    match /results_t5/{resultId} {
+      allow get: if isValidId(resultId);
+      allow list: if isBoundedListQuery();
+      allow create: if isValidId(resultId) && isValidResult(incoming());
+      allow update: if false;
+      allow delete: if isValidId(resultId);
+    }
+
+    // 7. Student Feedback Comments (Immutable Write-Once, Bounded Queries)
+    match /comments/{commentId} {
+      allow get: if isValidId(commentId);
+      allow list: if isBoundedListQuery();
+      allow create: if isValidId(commentId) && isValidComment(incoming());
+      allow update: if false;
+      allow delete: if isValidId(commentId);
+    }
+  }
+}

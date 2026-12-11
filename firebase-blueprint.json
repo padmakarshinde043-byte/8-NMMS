@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "TestConfig": {
+      "title": "TestConfig",
+      "description": "Global lock/unlock state for the 5 NMMS practice tests.",
+      "type": "object",
+      "properties": {
+        "t1": { "type": "boolean", "description": "Whether Test 1 is unlocked" },
+        "t2": { "type": "boolean", "description": "Whether Test 2 is unlocked" },
+        "t3": { "type": "boolean", "description": "Whether Test 3 is unlocked" },
+        "t4": { "type": "boolean", "description": "Whether Test 4 is unlocked" },
+        "t5": { "type": "boolean", "description": "Whether Test 5 is unlocked" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update" }
+      },
+      "required": ["updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Compact student registration record for quota-safe Class 8 NMMS tracking.",
+      "type": "object",
+      "properties": {
+        "u": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-9]{11}$", "description": "11-digit school UDISE code" },
+        "n": { "type": "string", "minLength": 3, "maxLength": 100, "description": "Student full name" },
+        "t": { "type": "string", "minLength": 2, "maxLength": 40, "description": "Taluka name in Beed district" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server registration timestamp" }
+      },
+      "required": ["u", "n", "t", "createdAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Compact per-test student result submission.",
+      "type": "object",
+      "properties": {
+        "u": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-9]{11}$", "description": "11-digit school UDISE code" },
+        "n": { "type": "string", "minLength": 3, "maxLength": 100, "description": "Student full name" },
+        "t": { "type": "string", "minLength": 2, "maxLength": 40, "description": "Taluka name" },
+        "s": { "type": "number", "description": "Total score achieved" },
+        "m": { "type": "number", "description": "Maximum marks for the test" },
+        "p": { "type": "string", "minLength": 1, "maxLength": 10, "description": "Formatted percentage string" },
+        "pNum": { "type": "number", "description": "Numeric percentage for indexed suspicious-score filtering" },
+        "st": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Exam start time string" },
+        "et": { "type": "string", "minLength": 1, "maxLength": 30, "description": "Exam end time string" },
+        "d": { "type": "number", "description": "Duration taken in seconds" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server submission timestamp" }
+      },
+      "required": ["u", "n", "t", "s", "m", "p", "pNum", "st", "et", "d", "createdAt"]
+    },
+    "StudentComment": {
+      "title": "StudentComment",
+      "description": "Student feedback message submitted after an NMMS practice test.",
+      "type": "object",
+      "properties": {
+        "u": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[0-9]{11}$", "description": "11-digit school UDISE code" },
+        "n": { "type": "string", "minLength": 2, "maxLength": 100, "description": "Student name" },
+        "t": { "type": "string", "minLength": 2, "maxLength": 40, "description": "Taluka name" },
+        "tt": { "type": "string", "minLength": 2, "maxLength": 120, "description": "Test title" },
+        "f": { "type": "string", "minLength": 1, "maxLength": 600, "description": "Feedback text" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server submission timestamp" }
+      },
+      "required": ["u", "n", "t", "tt", "f", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/TestConfig" },
+      "description": "Stores unlocked_tests lock states for tests 1-5."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Registered Class 8 NMMS students (write-once per device, admin-readable)."
+    },
+    "/results_t1/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Compact submitted results for NMMS Practice Test 1."
+    },
+    "/results_t2/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Compact submitted results for NMMS Practice Test 2."
+    },
+    "/results_t3/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Compact submitted results for NMMS Practice Test 3."
+    },
+    "/results_t4/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Compact submitted results for NMMS Practice Test 4."
+    },
+    "/results_t5/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Compact submitted results for NMMS Practice Test 5."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/StudentComment" },
+      "description": "Student feedback submissions (write-once, admin-readable)."
+    }
+  }
+}

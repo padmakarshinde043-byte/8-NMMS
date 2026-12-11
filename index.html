@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NMMS TEST ZP BEED">
-  <meta name="description" content="इयत्ता 8 वी NMMS (राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना) ऑनलाइन सराव चाचणी पोर्टल - जिल्हा परिषद, बीड (nmms.savezpschools.in)">
+  <meta name="description" content="इयत्ता 8 वी NMMS (राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना) ऑनलाइन सराव चाचणी पोर्टल - जिल्हा परिषद, बीड">
   <meta property="og:title" content="NMMS शिष्यवृत्ती सराव परीक्षा (इयत्ता 8 वी) - जि. प. बीड">
-  <meta property="og:description" content="जिल्हा परिषद बीड मार्फत इयत्ता 8 वी च्या विद्यार्थ्यांसाठी वेगवान ऑनलाइन NMMS सराव चाचण्या - nmms.savezpschools.in">
-  <title>NMMS शिष्यवृत्ती सराव परीक्षा (इयत्ता 8 वी) - जि. प. बीड | nmms.savezpschools.in</title>
+  <meta property="og:description" content="जिल्हा परिषद बीड मार्फत इयत्ता 8 वी च्या विद्यार्थ्यांसाठी वेगवान ऑनलाइन NMMS सराव चाचण्या">
+  <title>NMMS शिष्यवृत्ती सराव परीक्षा (इयत्ता 8 वी) - जि. प. बीड</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
 
@@ -51,17 +51,7 @@
     .header-center { text-align: center; flex: 1; padding: 0 8px; }
     .header-center h2 { font-size: 1.15rem; color: #fef08a; font-weight: 800; line-height: 1.25; }
     .header-center h3 { font-size: 0.86rem; color: #ffffff; font-weight: 700; margin-top: 2px; line-height: 1.25; }
-    .header-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-    .nmms-brand-badge {
-      width: 46px; height: 46px; min-width: 46px; border-radius: 50%;
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
-      color: #0f2b48; border: 2px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: 800; line-height: 1; text-align: center; user-select: none;
-    }
-    .nmms-brand-badge span:first-child { font-size: 0.72rem; letter-spacing: 0.4px; }
-    .nmms-brand-badge span:last-child { font-size: 0.68rem; color: #7c2d12; margin-top: 1px; }
+    .header-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 46px; }
     #adminStatusBadge { display: none; background: #ea580c; border: 1px solid #fef08a; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; cursor: pointer; }
 
     .main-wrapper { flex: 1; max-width: 860px; width: 100%; margin: 16px auto; padding: 0 16px; }
@@ -199,7 +189,8 @@
     @media (max-width: 650px) {
       body { font-size: 15px; }
       header { padding: 7px 8px; min-height: 56px; }
-      .zp-brand-logo, .nmms-brand-badge { width: 38px; height: 38px; min-width: 38px; }
+      .zp-brand-logo { width: 38px; height: 38px; min-width: 38px; }
+      .header-right { min-width: 38px; }
       .header-center h2 { font-size: 0.95rem; }
       .header-center h3 { font-size: 0.72rem; }
       .main-wrapper { padding: 8px 8px 40px 8px; }
@@ -224,14 +215,10 @@
 
   <div class="header-center">
     <h2>जिल्हा परिषद, बीड</h2>
-    <h3 id="headerTestTitle">इयत्ता 8 वी NMMS शिष्यवृत्ती सराव परीक्षा (nmms.savezpschools.in)</h3>
+    <h3 id="headerTestTitle">इयत्ता 8 वी NMMS शिष्यवृत्ती सराव परीक्षा</h3>
   </div>
 
   <div class="header-right">
-    <div class="nmms-brand-badge" title="इयत्ता 8 वी NMMS शिष्यवृत्ती परीक्षा">
-      <span>NMMS</span>
-      <span>इ. 8 वी</span>
-    </div>
     <button id="adminStatusBadge" onclick="exitAdminMode()">Admin Exit</button>
   </div>
 </header>
@@ -461,7 +448,7 @@
 
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; justify-content:center;">
       <button class="btn-action" style="background:var(--secondary); color:white;" onclick="showAnswerKeyView()">
-        📝 Answer Key (उत्तरपत्रिका) पहा
+        📝 Answer Key (स्पष्टीकरणासह उत्तरसूची) पहा
       </button>
       <button class="btn-action" style="background:#475569; color:white;" onclick="renderDashboard()">
         डॅशबोर्डवर परत जा
@@ -488,6 +475,7 @@
 
     <div id="akSectionTabs" class="section-selector"></div>
     <div id="akQuestionsHost"></div>
+    <div id="akSectionNavFooter" class="section-nav-footer"></div>
   </div>
 </div>
 
@@ -511,7 +499,7 @@
   </div>
 </div>
 
-<!-- ॲडमिन पिन मोडल (Native prompt ऐवजी सुरक्षित मोडल) -->
+<!-- ॲडमिन पिन मोडल -->
 <div id="adminPinModal" class="modal-overlay" style="z-index:4500;">
   <div class="modal-box" style="max-width:380px; border-top:5px solid #ea580c; text-align:center;">
     <h3 style="color:var(--primary); font-weight:800; font-size:1.15rem; margin-bottom:10px;">🔐 ॲडमिन लॉगिन</h3>
@@ -582,7 +570,7 @@
     <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center; flex-wrap:wrap;">
       <button class="btn-action" style="background:#dc2626; color:#fff; padding:8px 12px; font-size:0.86rem;" onclick="deleteSelectedRegisteredUsers()">🗑️ निवडलेले डिलीट</button>
       <button class="btn-action btn-start" style="padding:8px 12px; font-size:0.86rem;" onclick="downloadSortedStudentsExcel()">📥 एक्सेल डाउनलोड</button>
-      <button onclick="_cacheStudents=null; loadRegisteredUsersTable();" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700;">↻ ताजा डेटा</button>
+      <button onclick="refreshRegisteredUsersTable()" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700;">↻ ताजा डेटा</button>
     </div>
     <div id="registeredUsersTableHost" style="overflow-x:auto;"></div>
   </div>
@@ -605,29 +593,99 @@
   <p>© <span>nmms.savezpschools.in</span> | जिल्हा परिषद, बीड (इयत्ता 8 वी NMMS) | तांत्रिक अडचणी करता संपर्क: <span>7219123699</span></p>
 </footer>
 
-<script>
-  // === 1. FIREBASE CONFIGURATION (Dedicated /nmms/ namespace - Quota-Safe Architecture) ===
-  const firebaseConfig = {
-    apiKey: "AIzaSyCaJQasvwlIsdt84xyjLvon6-8ASJ7vjtY",
-    authDomain: "nvs-zp-beed-online-test.firebaseapp.com",
-    databaseURL: "https://nvs-zp-beed-online-test-default-rtdb.firebaseio.com",
-    projectId: "nvs-zp-beed-online-test",
-    storageBucket: "nvs-zp-beed-online-test.firebasestorage.app",
-    messagingSenderId: "840895898271",
-    appId: "1:840895898271:web:a499e8b5adcb411c7fb8aa"
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    getDocFromServer,
+    setDoc,
+    deleteDoc,
+    collection,
+    query,
+    where,
+    orderBy,
+    limit,
+    startAfter,
+    getDocs,
+    getCountFromServer,
+    serverTimestamp
+  } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+  // === 1. FIREBASE FIRESTORE INITIALIZATION (Quota-Safe Architecture) ===
+  let firebaseApp = null;
+  let db = null;
+  let firebaseInitPromise = null;
+
+  const OperationType = {
+    CREATE: 'create',
+    UPDATE: 'update',
+    DELETE: 'delete',
+    LIST: 'list',
+    GET: 'get',
+    WRITE: 'write'
   };
 
-  // स्वतंत्र /nmms नोड वापरल्याने जुना डेटा डाऊनलोड होत नाही व कोटा वाचतो
-  const DB_ROOT = firebaseConfig.databaseURL + "/nmms";
-  const SITE_DEFAULT_TITLE = "इयत्ता 8 वी NMMS शिष्यवृत्ती सराव परीक्षा (nmms.savezpschools.in)";
+  function handleFirestoreError(error, operationType, path) {
+    const errMsg = error instanceof Error ? error.message : String(error);
+    const errInfo = {
+      error: errMsg,
+      authInfo: {
+        userId: null,
+        email: null,
+        emailVerified: null,
+        isAnonymous: null,
+        tenantId: null,
+        providerInfo: []
+      },
+      operationType,
+      path
+    };
+    console.error('Firestore Error: ', JSON.stringify(errInfo));
+    if (/quota exceeded|resource-exhausted/i.test(errMsg)) {
+      showToast('दैनिक डेटाबेस मर्यादा पूर्ण झाली आहे. कृपया उद्या पुन्हा प्रयत्न करा.');
+    }
+    throw new Error(JSON.stringify(errInfo));
+  }
 
-  // फक्त 5 NMMS सराव चाचण्या (JSON फाईल्स नंतर अपडेट केल्यावर आपोआप सुरू होतील)
+  async function testConnection() {
+    if (!db) return;
+    try {
+      await getDocFromServer(doc(db, 'test', 'connection'));
+    } catch (error) {
+      if (error instanceof Error && error.message.includes('the client is offline')) {
+        console.error('Please check your Firebase configuration.');
+      }
+    }
+  }
+
+  function initFirebase() {
+    if (firebaseInitPromise) return firebaseInitPromise;
+    firebaseInitPromise = (async () => {
+      try {
+        const res = await fetch('./firebase-applet-config.json', { cache: 'default' });
+        if (!res.ok) throw new Error('firebase-applet-config.json load failed');
+        const cfg = await res.json();
+        firebaseApp = initializeApp(cfg);
+        db = getFirestore(firebaseApp, cfg.firestoreDatabaseId);
+        testConnection();
+      } catch (err) {
+        console.error('Firebase init error:', err);
+      }
+    })();
+    return firebaseInitPromise;
+  }
+
+  const SITE_DEFAULT_TITLE = "इयत्ता 8 वी NMMS शिष्यवृत्ती सराव परीक्षा";
+
+  // सर्व 5 NMMS सराव चाचण्या (प्रत्येकी 180 प्रश्न | 180 गुण | 180 मिनिटे)
   const EXAM_SCHEDULE = [
-    { id: 1, title: "NMMS सराव चाचणी क्र. 01", subtitle: "इयत्ता 8 वी | MAT + SAT सराव", file: "test1.json" },
-    { id: 2, title: "NMMS सराव चाचणी क्र. 02", subtitle: "इयत्ता 8 वी | MAT + SAT सराव", file: "test2.json" },
-    { id: 3, title: "NMMS सराव चाचणी क्र. 03", subtitle: "इयत्ता 8 वी | MAT + SAT सराव", file: "test3.json" },
-    { id: 4, title: "NMMS सराव चाचणी क्र. 04", subtitle: "इयत्ता 8 वी | MAT + SAT सराव", file: "test4.json" },
-    { id: 5, title: "NMMS सराव चाचणी क्र. 05", subtitle: "इयत्ता 8 वी | MAT + SAT सराव", file: "test5.json" }
+    { id: 1, title: "NMMS सराव चाचणी क्र. 01", subtitle: "इयत्ता 8 वी | 180 प्रश्न | 180 गुण | 180 मिनिटे (MAT + SAT)", file: "test1.json" },
+    { id: 2, title: "NMMS सराव चाचणी क्र. 02", subtitle: "इयत्ता 8 वी | 180 प्रश्न | 180 गुण | 180 मिनिटे (MAT + SAT)", file: "test2.json" },
+    { id: 3, title: "NMMS सराव चाचणी क्र. 03", subtitle: "इयत्ता 8 वी | 180 प्रश्न | 180 गुण | 180 मिनिटे (MAT + SAT)", file: "test3.json" },
+    { id: 4, title: "NMMS सराव चाचणी क्र. 04", subtitle: "इयत्ता 8 वी | 180 प्रश्न | 180 गुण | 180 मिनिटे (MAT + SAT)", file: "test4.json" },
+    { id: 5, title: "NMMS सराव चाचणी क्र. 05", subtitle: "इयत्ता 8 वी | 180 प्रश्न | 180 गुण | 180 मिनिटे (MAT + SAT)", file: "test5.json" }
   ];
 
   const SECTION_META = {
@@ -658,13 +716,17 @@
   let selectedSection = 'mat';
   let akSelectedSection = 'mat';
   let akReviewOnlyMode = false;
+  let akOpenedFromDashboard = false;
   let currentScreen = 'login';
   let currentExamStartMs = null;
   let currentExamStartStr = "";
 
   // On-Demand Caches (Zero unnecessary Firebase reads)
   const loadedExams = {};
-  let _cacheStudents = null;
+  let _cacheStudentsList = null;
+  let _cacheStudentsLastDoc = null;
+  let _cacheStudentsHasMore = false;
+  const _cacheStudentById = {};
   const _cacheResultsByTest = {};
   let _activeToppersTab = "top100";
   let _xlsxPromise = null;
@@ -745,10 +807,28 @@
     return _confettiPromise;
   }
 
-  function makeStudentId(udise, name) {
+  function fnv1aHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
+  function makeLegacyStudentId(udise, name) {
     const cleanUdise = String(udise || "").replace(/[^0-9]/g, "");
     const cleanName = String(name || "").trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, "_").replace(/^_+|_+$/g, "");
     return `${cleanUdise}_${cleanName}`;
+  }
+
+  // Strictly ASCII [a-z0-9_] <= 128 chars for Firestore doc ID rules compliance
+  function makeStudentId(udise, name) {
+    const cleanUdise = String(udise || "").replace(/[^0-9]/g, "");
+    const normalizedName = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    const asciiSlug = normalizedName.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40);
+    const hash = fnv1aHash(`${cleanUdise}|${normalizedName}`);
+    return `${cleanUdise}_${asciiSlug ? asciiSlug + "_" : "st_"}${hash}`.slice(0, 120);
   }
 
   function isValidUdise(code) {
@@ -764,15 +844,18 @@
   function formatIndianTime(ms) {
     if (!ms) return "-";
     try {
-      return new Date(ms).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" });
+      const val = (ms && typeof ms.toMillis === "function") ? ms.toMillis() : ms;
+      return new Date(val).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" });
     } catch (e) {
-      return new Date(ms).toLocaleString();
+      return "-";
     }
   }
 
   // === INIT (0 भारी फाईल्स प्रीलोड नाहीत - तात्काळ लोड!) ===
   window.addEventListener("DOMContentLoaded", () => {
-    fetchGlobalLockStatusCached();
+    initFirebase().then(() => {
+      fetchGlobalLockStatusCached();
+    });
 
     const stored = localStorage.getItem("nmms_beed_active_user");
     if (stored) {
@@ -825,7 +908,7 @@
         }
       } else if (currentScreen === 'guidelines') { cancelGuideline(); }
       else if (currentScreen === 'summary') { closeSummaryModal(); }
-      else if (currentScreen === 'answerkey') { akReviewOnlyMode ? renderDashboard() : backToResult(); }
+      else if (currentScreen === 'answerkey') { akOpenedFromDashboard ? renderDashboard() : backToResult(); }
       else if (currentScreen === 'result') { renderDashboard(); }
       else {
         const now = Date.now();
@@ -835,9 +918,9 @@
     });
   });
 
-  // 5-मिनिटे sessionStorage कॅशसह Lock Status (~40 bytes फक्त!)
-  function fetchGlobalLockStatusCached(force = false) {
-    const cacheKey = "nmms_locks_cache_v1";
+  // 5-मिनिटे sessionStorage कॅशसह Lock Status (1 Firestore Get max per 5 min!)
+  async function fetchGlobalLockStatusCached(force = false) {
+    const cacheKey = "nmms_locks_cache_v2";
     if (!force) {
       try {
         const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
@@ -848,17 +931,52 @@
       } catch (e) {}
     }
 
-    fetch(`${DB_ROOT}/unlocked_tests.json`)
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        globalUnlockedTests = data || {};
-        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: globalUnlockedTests })); } catch (e) {}
-        if (loggedInUser && currentScreen === 'dashboard') renderDashboard();
-      })
-      .catch(() => {});
+    await initFirebase();
+    if (!db) return;
+
+    const path = 'config/unlocked_tests';
+    try {
+      const snap = await getDoc(doc(db, 'config', 'unlocked_tests'));
+      const data = snap.exists() ? snap.data() : {};
+      const normalized = {};
+      [1, 2, 3, 4, 5].forEach(id => {
+        if (typeof data[`t${id}`] === 'boolean') normalized[id] = data[`t${id}`];
+      });
+      globalUnlockedTests = normalized;
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: globalUnlockedTests })); } catch (e) {}
+      if (loggedInUser && currentScreen === 'dashboard') renderDashboard();
+    } catch (error) {
+      try { handleFirestoreError(error, OperationType.GET, path); } catch (_) {}
+    }
   }
 
   // === STUDENT REGISTRATION (फक्त UDISE कोड + नाव + तालुका) ===
+  async function registerStudentInFirestore(studentUid, udise, name, taluka) {
+    const syncFlagKey = "nmms_synced_fs_" + studentUid;
+    if (localStorage.getItem(syncFlagKey)) return;
+
+    await initFirebase();
+    if (!db) return;
+
+    const path = `students/${studentUid}`;
+    try {
+      await setDoc(doc(db, 'students', studentUid), {
+        u: udise,
+        n: name.slice(0, 100),
+        t: taluka.slice(0, 40),
+        createdAt: serverTimestamp()
+      });
+      localStorage.setItem(syncFlagKey, "1");
+    } catch (error) {
+      // If already registered from another device, allow update is admin-only -> mark synced locally
+      if (error && (error.code === 'permission-denied' || error.code === 'already-exists')) {
+        localStorage.setItem(syncFlagKey, "1");
+        return;
+      }
+      try { handleFirestoreError(error, OperationType.CREATE, path); } catch (_) {}
+    }
+  }
+
   function handleRegistration() {
     const udise = document.getElementById("sUdise").value.trim();
     const name = document.getElementById("sName").value.trim();
@@ -870,8 +988,8 @@
       document.getElementById("sUdise").focus();
       return;
     }
-    if (!name || name.length < 3) {
-      showToast("कृपया विद्यार्थ्याचे संपूर्ण नाव टाका (किमान 3 अक्षरे).");
+    if (!name || name.length < 3 || name.length > 100) {
+      showToast("कृपया विद्यार्थ्याचे संपूर्ण नाव टाका (3 ते 100 अक्षरे).");
       document.getElementById("sName").focus();
       return;
     }
@@ -884,18 +1002,7 @@
     const studentUid = makeStudentId(udise, name);
     loggedInUser = { uid: studentUid, udise: udise, name: name, taluka: taluka };
     syncUserPersistentData();
-
-    // Quota-Safe: एकाच डिव्हाइसवरून पुन्हा लॉगिन केल्यास Firebase ला अतिरिक्त Write पाठवणे टाळणे
-    const syncFlagKey = "nmms_synced_" + studentUid;
-    if (!localStorage.getItem(syncFlagKey)) {
-      fetch(`${DB_ROOT}/students/${encodeURIComponent(studentUid)}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ u: udise, n: name, t: taluka, ts: Date.now() })
-      }).then(res => {
-        if (res.ok) localStorage.setItem(syncFlagKey, "1");
-      }).catch(() => {});
-    }
+    registerStudentInFirestore(studentUid, udise, name, taluka);
 
     document.getElementById("registrationCard").style.display = "none";
     document.getElementById("welcomeOfficersModal").style.display = "flex";
@@ -908,14 +1015,19 @@
 
   function syncUserPersistentData() {
     if (!loggedInUser || !loggedInUser.udise || !loggedInUser.name) return;
-    const studentUid = loggedInUser.uid || makeStudentId(loggedInUser.udise, loggedInUser.name);
+    const studentUid = makeStudentId(loggedInUser.udise, loggedInUser.name);
+    const legacyUid = makeLegacyStudentId(loggedInUser.udise, loggedInUser.name);
     loggedInUser.uid = studentUid;
     try {
-      const vault = JSON.parse(localStorage.getItem("nmms_vault_" + studentUid) || "null");
+      let vault = JSON.parse(localStorage.getItem("nmms_vault_" + studentUid) || "null");
+      if (!vault && legacyUid && legacyUid !== studentUid) {
+        vault = JSON.parse(localStorage.getItem("nmms_vault_" + legacyUid) || "null");
+      }
       if (vault) {
         loggedInUser.history = vault.history || {};
         loggedInUser.attempts = vault.attempts || {};
         loggedInUser.inProgress = vault.inProgress || {};
+        saveUserVault();
       } else {
         loggedInUser.history = {};
         loggedInUser.attempts = {};
@@ -970,7 +1082,6 @@
     container.innerHTML = "";
 
     EXAM_SCHEDULE.forEach((item, index) => {
-      // डिफॉल्ट सर्व 5 चाचण्या खुल्या (ॲडमिन कधीही लॉक/अनलॉक करू शकतो)
       const isAccessible = globalUnlockedTests[item.id] !== undefined ? Boolean(globalUnlockedTests[item.id]) : true;
       const savedEntry = loggedInUser.history && loggedInUser.history[item.id];
       const inProg = loggedInUser.inProgress && loggedInUser.inProgress[item.id];
@@ -1035,7 +1146,7 @@
     if (loadedExams[testId]) return loadedExams[testId];
     const meta = EXAM_SCHEDULE.find(t => t.id === testId);
     if (!meta) throw new Error("चाचणी आढळली नाही.");
-    const res = await fetch(meta.file, { cache: "no-cache" });
+    const res = await fetch(`${meta.file}?v=3`, { cache: "default" });
     if (!res.ok) throw new Error("प्रश्नपत्रिका फाईल सापडली नाही.");
     const data = await res.json();
     loadedExams[testId] = data;
@@ -1050,18 +1161,26 @@
       const id = Number(toEnglishDigits(q.id || q.qId || (idx + 1))) || (idx + 1);
       let sec = (q.sec || q.section || "").toLowerCase().trim();
       if (!sec || !SECTION_META[sec]) {
-        if (rawList.length <= 90) {
-          sec = "mat";
-        } else {
-          if (id <= 90) sec = "mat";
-          else if (id <= 125) sec = "sci";
-          else if (id <= 160) sec = "sst";
-          else sec = "math";
-        }
+        const subj = String(q.subject || "").trim();
+        const paper = String(q.paper || "").toUpperCase().trim();
+        if (subj.includes("विज्ञान")) sec = "sci";
+        else if (subj.includes("समाजशास्त्र") || subj.includes("इतिहास") || subj.includes("भूगोल") || subj.includes("नागरिक")) sec = "sst";
+        else if (subj.includes("गणित")) sec = "math";
+        else if (subj.includes("बौद्धिक") || paper === "MAT") sec = "mat";
+        else if (rawList.length <= 90) sec = "mat";
+        else if (id <= 90) sec = "mat";
+        else if (id <= 125) sec = "sci";
+        else if (id <= 160) sec = "sst";
+        else sec = "math";
       }
 
       let correctIdx = 0;
-      const rawCorr = q.correct !== undefined ? q.correct : (q.answer !== undefined ? q.answer : (q.ans !== undefined ? q.ans : 0));
+      const rawCorr = q.correct !== undefined ? q.correct
+        : (q.correctIndex !== undefined ? q.correctIndex
+        : (q.correctOption !== undefined ? q.correctOption
+        : (q.answer !== undefined ? q.answer
+        : (q.ans !== undefined ? q.ans : q.key))));
+
       if (typeof rawCorr === "number") {
         correctIdx = rawCorr;
       } else if (typeof rawCorr === "string") {
@@ -1071,9 +1190,19 @@
       }
 
       let options = [];
-      if (Array.isArray(q.options)) {
+      if (Array.isArray(q.optionsArray) && q.optionsArray.length > 0) {
+        options = q.optionsArray.map(o => {
+          const val = (typeof o === "object" && o !== null) ? (o.image || o.img || o.text || "") : String(o ?? "");
+          return (val.startsWith("http") || val.startsWith("data:")) ? val : toEnglishDigits(val);
+        });
+      } else if (Array.isArray(q.options)) {
         options = q.options.map(o => {
           const val = (typeof o === "object" && o !== null) ? (o.image || o.img || o.text || "") : String(o ?? "");
+          return (val.startsWith("http") || val.startsWith("data:")) ? val : toEnglishDigits(val);
+        });
+      } else if (q.options && typeof q.options === "object") {
+        options = ["A", "B", "C", "D"].map(k => {
+          const val = String(q.options[k] ?? q.options[k.toLowerCase()] ?? `(${k})`);
           return (val.startsWith("http") || val.startsWith("data:")) ? val : toEnglishDigits(val);
         });
       } else {
@@ -1098,7 +1227,7 @@
 
     return {
       testId: Number(toEnglishDigits(rawData.testId || testMeta.id)) || testMeta.id,
-      title: toEnglishDigits(rawData.title || testMeta.title),
+      title: toEnglishDigits(rawData.title || rawData.testTitle || testMeta.title),
       marksPerQuestion: marksPerQ,
       maxMarks: questions.length * marksPerQ,
       durationMinutes,
@@ -1250,6 +1379,7 @@
     const container = document.getElementById("questionsHost");
     container.innerHTML = "";
     const filtered = currentQuizData.questions.filter(q => q.sec === secKey);
+    const frag = document.createDocumentFragment();
     let lastPassage = "";
 
     filtered.forEach(q => {
@@ -1269,18 +1399,20 @@
       }
 
       let opts = '<div class="options-grid">';
+      const examOptLetters = ["A", "B", "C", "D"];
       q.options.forEach((opt, idx) => {
         const isSel = recordedChoices[q.id] === idx ? "checked" : "";
         const isImg = opt.startsWith("http") || opt.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(opt);
-        const optDisplay = isImg ? `<img src="${opt}" loading="lazy" style="max-height:46px; object-fit:contain;">` : `<span>${escapeHtml(opt)}</span>`;
+        const optDisplay = isImg ? `<img src="${opt}" loading="lazy" style="max-height:46px; object-fit:contain;">` : `<span><b>(${examOptLetters[idx] || (idx + 1)})</b> ${escapeHtml(opt)}</span>`;
         opts += `<label class="opt-label"><input type="radio" name="q_${q.id}" value="${idx}" ${isSel} onchange="markAnswer(${q.id}, ${idx})">${optDisplay}</label>`;
       });
       opts += '</div>';
 
       const cleanText = (q.text || "").replace(/^(प्रश्न|Question)\s*\d+[\s\.:\-\)]*/gi, "").trim() || q.text || "";
       qDiv.innerHTML = `${pText}<div class="q-badge-box">प्रश्न ${q.id}</div><div class="q-text-content">${escapeHtml(cleanText)}</div>${figHtml}${opts}`;
-      container.appendChild(qDiv);
+      frag.appendChild(qDiv);
     });
+    container.appendChild(frag);
 
     const idx = activeSections.indexOf(secKey);
     const footerNav = document.getElementById("sectionNavFooter");
@@ -1378,7 +1510,20 @@
     finalizeEvaluation();
   }
 
-  // === EVALUATION & QUOTA-SAFE SINGLE PUT TO FIREBASE ===
+  // === EVALUATION & QUOTA-SAFE SINGLE WRITE TO FIRESTORE ===
+  async function saveResultToFirestore(testId, studentUid, compactResult) {
+    await initFirebase();
+    if (!db) return;
+    const colName = `results_t${testId}`;
+    const docId = `t${testId}_${studentUid}`.slice(0, 120);
+    const path = `${colName}/${docId}`;
+    try {
+      await setDoc(doc(db, colName, docId), compactResult);
+    } catch (error) {
+      try { handleFirestoreError(error, OperationType.CREATE, path); } catch (_) {}
+    }
+  }
+
   function finalizeEvaluation() {
     clearInterval(quizInterval);
     const marksPerQ = currentQuizData.marksPerQuestion || 1;
@@ -1403,36 +1548,38 @@
 
     const endMs = Date.now();
     const startMs = currentExamStartMs || endMs;
-    const diffSec = Math.max(1, Math.round((endMs - startMs) / 1000));
-    const startStr = currentExamStartStr || new Date(startMs).toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-    const endStr = new Date(endMs).toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    const diffSec = Math.max(1, Math.min(21600, Math.round((endMs - startMs) / 1000)));
+    const startStr = (currentExamStartStr || new Date(startMs).toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })).slice(0, 30);
+    const endStr = new Date(endMs).toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).slice(0, 30);
 
     const testId = currentQuizData.id;
     loggedInUser.history = loggedInUser.history || {};
     loggedInUser.attempts = loggedInUser.attempts || {};
     loggedInUser.attempts[testId] = (loggedInUser.attempts[testId] || 0) + 1;
-    loggedInUser.history[testId] = { score: totalMarks, maxMarks: maxMarks, percentage: perc };
+    loggedInUser.history[testId] = {
+      score: totalMarks,
+      maxMarks: maxMarks,
+      percentage: perc,
+      choices: recordedChoices
+    };
     if (loggedInUser.inProgress) delete loggedInUser.inProgress[testId];
     saveUserVault();
 
-    // Quota-Safe: चाचणी निहाय नोडवर (/nmms/results/t{id}/{uid}) अत्यंत लहान (~140 bytes) सिंगल PUT!
+    // Quota-Safe: चाचणी निहाय कलेक्शनवर (results_t{id}) अत्यंत लहान (~180 bytes) सिंगल Write!
     const compactResult = {
       u: loggedInUser.udise,
-      n: loggedInUser.name,
-      t: loggedInUser.taluka,
+      n: String(loggedInUser.name).slice(0, 100),
+      t: String(loggedInUser.taluka).slice(0, 40),
       s: totalMarks,
       m: maxMarks,
       p: perc,
+      pNum: Number(perc) || 0,
       st: startStr,
       et: endStr,
       d: diffSec,
-      ts: endMs
+      createdAt: serverTimestamp()
     };
-    fetch(`${DB_ROOT}/results/t${testId}/${encodeURIComponent(loggedInUser.uid)}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(compactResult)
-    }).catch(() => {});
+    saveResultToFirestore(testId, loggedInUser.uid, compactResult);
 
     currentScreen = 'result';
     document.getElementById("testArena").style.display = "none";
@@ -1457,11 +1604,12 @@
   // === ANSWER KEY & REVIEW (0 Firebase reads!) ===
   function showAnswerKeyView() {
     akReviewOnlyMode = false;
+    akOpenedFromDashboard = false;
     currentScreen = 'answerkey';
     document.getElementById("resultCertArea").style.display = "none";
     document.getElementById("answerKeyArea").style.display = "block";
     document.getElementById("akTitle").innerText = `${currentQuizData.title} - सविस्तर उत्तरपत्रिका`;
-    document.getElementById("akSubtitle").innerText = `एकूण प्रश्न: ${currentQuizData.questions.length}`;
+    document.getElementById("akSubtitle").innerText = `एकूण प्रश्न: ${currentQuizData.questions.length} | अचूक उत्तर व स्पष्टीकरणासह`;
     const backBtn = document.getElementById("akBackBtn");
     backBtn.innerText = "निकाल पानावर जा";
     backBtn.onclick = backToResult;
@@ -1487,14 +1635,16 @@
       }
       currentQuizData = { ...parsed, id: parsed.testId };
       activeSections = parsed.sections;
-      recordedChoices = {};
-      akReviewOnlyMode = true;
+      const savedEntry = loggedInUser && loggedInUser.history && loggedInUser.history[testId];
+      recordedChoices = (savedEntry && typeof savedEntry === "object" && savedEntry.choices) ? savedEntry.choices : {};
+      akReviewOnlyMode = !(savedEntry && typeof savedEntry === "object" && savedEntry.choices);
+      akOpenedFromDashboard = true;
       currentScreen = 'answerkey';
 
       document.getElementById("dashboardArea").style.display = "none";
       document.getElementById("answerKeyArea").style.display = "block";
       document.getElementById("akTitle").innerText = `${parsed.title} - अधिकृत उत्तरसूची व प्रश्नपत्रिका`;
-      document.getElementById("akSubtitle").innerText = `एकूण प्रश्न: ${parsed.questions.length} | वाचन व रिव्हिजन मोड`;
+      document.getElementById("akSubtitle").innerText = `एकूण प्रश्न: ${parsed.questions.length} | अचूक उत्तरे व स्पष्टीकरणासह`;
       const backBtn = document.getElementById("akBackBtn");
       backBtn.innerText = "⬅ डॅशबोर्डवर परत जा";
       backBtn.onclick = renderDashboard;
@@ -1513,7 +1663,9 @@
     const container = document.getElementById("akQuestionsHost");
     container.innerHTML = "";
     const filtered = currentQuizData.questions.filter(q => q.sec === secKey);
+    const frag = document.createDocumentFragment();
     let lastPassage = "";
+    const optLetters = ["A", "B", "C", "D"];
 
     filtered.forEach(q => {
       const qDiv = document.createElement("div");
@@ -1531,16 +1683,29 @@
         figHtml = `<div class="fig-box">${isImg ? `<img src="${q.problemFig}" loading="lazy" alt="प्रश्न आकृती">` : escapeHtml(q.problemFig)}</div>`;
       }
 
+      const studentChoice = recordedChoices[q.id];
+      let statusBadge = "";
+      if (!akReviewOnlyMode) {
+        if (studentChoice === undefined) {
+          statusBadge = `<span style="background:#f1f5f9; color:#475569; padding:2px 8px; border-radius:6px; font-size:0.78rem; font-weight:700; margin-left:8px;">सोडवले नाही (अचूक: ${optLetters[q.correct] || 'A'})</span>`;
+        } else if (studentChoice === q.correct) {
+          statusBadge = `<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:6px; font-size:0.78rem; font-weight:800; margin-left:8px;">✓ बरोबर उत्तर</span>`;
+        } else {
+          statusBadge = `<span style="background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:6px; font-size:0.78rem; font-weight:800; margin-left:8px;">✕ चूक (तुमचे: ${optLetters[studentChoice] || '-'} | अचूक: ${optLetters[q.correct] || 'A'})</span>`;
+        }
+      }
+
       let optsGrid = '<div class="options-grid">';
       q.options.forEach((opt, idx) => {
         let optClass = idx === q.correct ? "ak-correct" : "";
         let badge = idx === q.correct ? ' <b style="color:#15803d; margin-left:auto;">✓ अचूक</b>' : "";
-        if (!akReviewOnlyMode && recordedChoices[q.id] === idx) {
+        if (!akReviewOnlyMode && studentChoice === idx) {
           optClass += " ak-student-choice";
-          badge = ' <b style="color:var(--accent); margin-left:6px;">[तुमचे उत्तर]</b>' + badge;
+          const tagColor = idx === q.correct ? "#15803d" : "#dc2626";
+          badge = ` <b style="color:${tagColor}; margin-left:6px;">[तुमचे उत्तर]</b>` + badge;
         }
         const isImg = opt.startsWith("http") || opt.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(opt);
-        const optDisplay = isImg ? `<img src="${opt}" loading="lazy" style="max-height:42px; object-fit:contain;">` : `<span>${escapeHtml(opt)}</span>`;
+        const optDisplay = isImg ? `<img src="${opt}" loading="lazy" style="max-height:42px; object-fit:contain;">` : `<span><b>(${optLetters[idx] || (idx+1)})</b> ${escapeHtml(opt)}</span>`;
         optsGrid += `<div class="opt-label ${optClass}">${optDisplay}${badge}</div>`;
       });
       optsGrid += '</div>';
@@ -1548,41 +1713,62 @@
       const cleanText = (q.text || "").replace(/^(प्रश्न|Question)\s*\d+[\s\.:\-\)]*/gi, "").trim() || q.text || "";
       qDiv.innerHTML = `
         ${pText}
-        <div class="q-badge-box">प्रश्न ${q.id}</div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+          <div class="q-badge-box" style="margin-bottom:0;">प्रश्न ${q.id}</div>
+          ${statusBadge}
+        </div>
         <div class="q-text-content">${escapeHtml(cleanText)}</div>
         ${figHtml}
         ${optsGrid}
         <div class="exp-box">💡 <b>स्पष्टीकरण:</b> ${escapeHtml(q.exp)}</div>
       `;
-      container.appendChild(qDiv);
+      frag.appendChild(qDiv);
     });
+    container.appendChild(frag);
+
+    const idx = activeSections.indexOf(secKey);
+    const akFooter = document.getElementById("akSectionNavFooter");
+    if (akFooter) {
+      const prevBtn = idx > 0
+        ? `<button class="btn-nav-prev" onclick="displayAkSection('${activeSections[idx - 1]}'); window.scrollTo({top:0,behavior:'smooth'});">⬅ मागील भाग</button>`
+        : `<div></div>`;
+      const nextBtn = idx < activeSections.length - 1
+        ? `<button class="btn-nav-next" onclick="displayAkSection('${activeSections[idx + 1]}'); window.scrollTo({top:0,behavior:'smooth'});">पुढील भाग: ${SECTION_META[activeSections[idx + 1]].label} ➔</button>`
+        : `<div></div>`;
+      akFooter.innerHTML = prevBtn + nextBtn;
+    }
   }
 
   // === FEEDBACK ===
-  function submitStudentFeedback() {
+  async function submitStudentFeedback() {
     const feedbackText = document.getElementById("studentFeedbackInput").value.trim();
     if (!feedbackText) { showToast("कृपया तुमचा अभिप्राय किंवा सूचना लिहा."); return; }
 
+    await initFirebase();
+    if (!db) { showToast("डेटाबेस उपलब्ध नाही."); return; }
+
+    const commentId = `fb_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const path = `comments/${commentId}`;
     const payload = {
       u: loggedInUser.udise,
-      n: loggedInUser.name,
-      t: loggedInUser.taluka,
-      tt: currentQuizData ? currentQuizData.title : "सामान्य अभिप्राय",
-      f: feedbackText,
-      ts: Date.now()
+      n: String(loggedInUser.name).slice(0, 100),
+      t: String(loggedInUser.taluka).slice(0, 40),
+      tt: String(currentQuizData ? currentQuizData.title : "सामान्य अभिप्राय").slice(0, 120),
+      f: feedbackText.slice(0, 600),
+      createdAt: serverTimestamp()
     };
 
-    fetch(`${DB_ROOT}/comments.json`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    }).then(() => {
+    try {
+      await setDoc(doc(db, 'comments', commentId), payload);
       showToast("तुमचा अभिप्राय यशस्वीरीत्या पाठवला गेला. धन्यवाद!");
       document.getElementById("studentFeedbackInput").value = "";
-    }).catch(() => showToast("अभिप्राय पाठवताना तांत्रिक अडचण आली."));
+    } catch (error) {
+      showToast("अभिप्राय पाठवताना तांत्रिक अडचण आली.");
+      try { handleFirestoreError(error, OperationType.CREATE, path); } catch (_) {}
+    }
   }
 
-  // === ADMIN MODE (QUOTA-SAFE ON-DEMAND) ===
+  // === ADMIN MODE (PIN 3506 + Quota-Safe Aggregation & Bounded Queries) ===
   function openAdminPrompt() {
     if (isAdminMode) return;
     document.getElementById("adminPinInput").value = "";
@@ -1594,26 +1780,35 @@
     document.getElementById("adminPinModal").style.display = "none";
   }
 
-  function verifyAdminPin() {
-    const pin = document.getElementById("adminPinInput").value.trim();
-    if (pin === "3506") {
-      closeAdminPinModal();
-      isAdminMode = true;
-      document.getElementById("adminStatusBadge").style.display = "block";
-      showToast("NMMS ॲडमिन मोड सक्रिय झाला!");
-      if (!loggedInUser) {
-        loggedInUser = { uid: "admin_preview", udise: "27270000000", name: "ॲडमिन", taluka: "बीड", history: {}, attempts: {}, inProgress: {} };
-      }
-      renderDashboard();
-      // Shallow count: फक्त एकूण संख्या (~अत्यल्प बाईट्स)
-      fetch(`${DB_ROOT}/students.json?shallow=true`)
-        .then(r => r.json())
-        .then(d => {
-          document.getElementById("adminTotalStudentsBadge").innerText = d ? Object.keys(d).length : 0;
-        }).catch(() => {});
-    } else {
-      showToast("चुकीचा पिन!");
+  async function activateAdminDashboard() {
+    closeAdminPinModal();
+    isAdminMode = true;
+    document.getElementById("adminStatusBadge").style.display = "block";
+    showToast("NMMS ॲडमिन मोड सक्रिय झाला!");
+    if (!loggedInUser) {
+      loggedInUser = { uid: "admin_preview", udise: "27270000000", name: "ॲडमिन", taluka: "बीड", history: {}, attempts: {}, inProgress: {} };
     }
+    renderDashboard();
+
+    // Quota-Safe Count: getCountFromServer costs only 1 read unit per 1,000 students!
+    await initFirebase();
+    if (db) {
+      try {
+        const countSnap = await getCountFromServer(collection(db, 'students'));
+        document.getElementById("adminTotalStudentsBadge").innerText = countSnap.data().count;
+      } catch (error) {
+        try { handleFirestoreError(error, OperationType.LIST, 'students'); } catch (_) {}
+      }
+    }
+  }
+
+  async function verifyAdminPin() {
+    const pin = document.getElementById("adminPinInput").value.trim();
+    if (pin !== "3506") {
+      showToast("चुकीचा पिन!");
+      return;
+    }
+    await activateAdminDashboard();
   }
 
   async function exitAdminMode() {
@@ -1624,18 +1819,28 @@
     }
   }
 
-  function toggleGlobalTestStatus(testId, shouldUnlock) {
+  async function toggleGlobalTestStatus(testId, shouldUnlock) {
     globalUnlockedTests[testId] = shouldUnlock;
-    try { sessionStorage.setItem("nmms_locks_cache_v1", JSON.stringify({ ts: Date.now(), data: globalUnlockedTests })); } catch (e) {}
+    try { sessionStorage.setItem("nmms_locks_cache_v2", JSON.stringify({ ts: Date.now(), data: globalUnlockedTests })); } catch (e) {}
     renderDashboard();
-    fetch(`${DB_ROOT}/unlocked_tests/${testId}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(shouldUnlock)
-    }).then(() => showToast(`चाचणी क्र. ${testId} ${shouldUnlock ? 'अनलॉक' : 'लॉक'} झाली.`));
+
+    await initFirebase();
+    if (!db) return;
+    const path = 'config/unlocked_tests';
+    const payload = { updatedAt: serverTimestamp() };
+    [1, 2, 3, 4, 5].forEach(id => {
+      payload[`t${id}`] = globalUnlockedTests[id] !== undefined ? Boolean(globalUnlockedTests[id]) : true;
+    });
+    try {
+      await setDoc(doc(db, 'config', 'unlocked_tests'), payload);
+      showToast(`चाचणी क्र. ${testId} ${shouldUnlock ? 'अनलॉक' : 'लॉक'} झाली.`);
+    } catch (error) {
+      showToast("लॉक स्थिती बदलताना त्रुटी आली.");
+      try { handleFirestoreError(error, OperationType.WRITE, path); } catch (_) {}
+    }
   }
 
-  // === ADMIN: PER-TEST TOPPERS & SUSPICIOUS CHECK ===
+  // === ADMIN: PER-TEST TOPPERS & SUSPICIOUS CHECK (Bounded Queries) ===
   function openAdminToppersModal() {
     document.getElementById("adminToppersModal").style.display = "flex";
     const sel = document.getElementById("adminTestSelector");
@@ -1671,18 +1876,53 @@
   function refreshSelectedTestResults() {
     const testId = document.getElementById("adminTestSelector").value;
     delete _cacheResultsByTest[testId];
-    if (_activeToppersTab === "suspicious") _cacheStudents = null;
+    delete _cacheResultsByTest[`sus_${testId}`];
     renderToppersTab();
   }
 
   async function getResultsForTest(testId) {
     if (_cacheResultsByTest[testId]) return _cacheResultsByTest[testId];
-    const res = await fetch(`${DB_ROOT}/results/t${testId}.json`);
-    const data = await res.json();
-    const list = data ? Object.entries(data).map(([k, v]) => ({ key: k, ...v })) : [];
-    list.sort((a, b) => (Number(b.s) || 0) - (Number(a.s) || 0) || (Number(a.d) || 999999) - (Number(b.d) || 999999));
-    _cacheResultsByTest[testId] = list;
-    return list;
+    await initFirebase();
+    const colName = `results_t${testId}`;
+    try {
+      const q = query(collection(db, colName), orderBy('s', 'desc'), limit(100));
+      const snap = await getDocs(q);
+      const list = snap.docs.map(d => ({ key: d.id, ...d.data() }));
+      list.sort((a, b) => (Number(b.s) || 0) - (Number(a.s) || 0) || (Number(a.d) || 999999) - (Number(b.d) || 999999));
+      _cacheResultsByTest[testId] = list;
+      return list;
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, colName);
+    }
+  }
+
+  async function getHighScorersForTest(testId) {
+    const cacheKey = `sus_${testId}`;
+    if (_cacheResultsByTest[cacheKey]) return _cacheResultsByTest[cacheKey];
+    await initFirebase();
+    const colName = `results_t${testId}`;
+    try {
+      const q = query(collection(db, colName), where('pNum', '>=', 85), limit(100));
+      const snap = await getDocs(q);
+      const list = snap.docs.map(d => ({ key: d.id, ...d.data() }));
+      _cacheResultsByTest[cacheKey] = list;
+      return list;
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, colName);
+    }
+  }
+
+  async function getStudentDocByIdCached(studentId) {
+    if (_cacheStudentById[studentId] !== undefined) return _cacheStudentById[studentId];
+    try {
+      const snap = await getDoc(doc(db, 'students', studentId));
+      const data = snap.exists() ? snap.data() : null;
+      _cacheStudentById[studentId] = data;
+      return data;
+    } catch (error) {
+      try { handleFirestoreError(error, OperationType.GET, `students/${studentId}`); } catch (_) {}
+      return null;
+    }
   }
 
   function formatDur(sec) {
@@ -1698,14 +1938,12 @@
     host.innerHTML = "<p style='text-align:center; padding:18px; color:#64748b;'>डेटा लोड होत आहे...</p>";
 
     try {
-      const list = await getResultsForTest(testId);
-      if (list.length === 0) {
-        host.innerHTML = "<p style='text-align:center; padding:20px; color:#dc2626; font-weight:700;'>या चाचणीसाठी अद्याप निकाल उपलब्ध नाहीत.</p>";
-        return;
-      }
-
       if (_activeToppersTab === "top100") {
-        const top = list.slice(0, 100);
+        const top = await getResultsForTest(testId);
+        if (top.length === 0) {
+          host.innerHTML = "<p style='text-align:center; padding:20px; color:#dc2626; font-weight:700;'>या चाचणीसाठी अद्याप निकाल उपलब्ध नाहीत.</p>";
+          return;
+        }
         let rows = "";
         top.forEach((r, i) => {
           const isFast = r.d && r.d < 1200;
@@ -1722,7 +1960,7 @@
           </tr>`;
         });
         host.innerHTML = `
-          <div style="margin-bottom:8px; font-size:0.86rem; color:#1e40af; font-weight:700;">एकूण चाचणी सोडवलेले विद्यार्थी: <b>${list.length}</b> (पहिले ${top.length} दाखवले)</div>
+          <div style="margin-bottom:8px; font-size:0.86rem; color:#1e40af; font-weight:700;">Top ${top.length} गुणवंत विद्यार्थी (Quota-Safe Bounded Query)</div>
           <table class="report-table" style="margin:0; font-size:0.86rem;">
             <thead>
               <tr>
@@ -1733,19 +1971,20 @@
             <tbody>${rows}</tbody>
           </table>`;
       } else {
-        if (!_cacheStudents) {
-          const sRes = await fetch(`${DB_ROOT}/students.json`);
-          _cacheStudents = (await sRes.json()) || {};
-        }
+        const highScorers = await getHighScorersForTest(testId);
         const flagged = [];
-        list.forEach(r => {
-          const st = _cacheStudents[r.key];
-          if (!st || !st.ts || !r.ts) return;
-          const gapMin = Math.round((r.ts - st.ts) / 60000);
-          if (gapMin >= 0 && gapMin <= 60 && parseFloat(r.p) >= 85) {
-            flagged.push({ ...r, regTs: st.ts, gapMin });
+        await Promise.all(highScorers.map(async r => {
+          const studentKey = r.key.replace(new RegExp(`^t${testId}_`), "");
+          const st = await getStudentDocByIdCached(studentKey);
+          const regMs = st && st.createdAt && typeof st.createdAt.toMillis === "function" ? st.createdAt.toMillis() : null;
+          const resMs = r.createdAt && typeof r.createdAt.toMillis === "function" ? r.createdAt.toMillis() : null;
+          if (!regMs || !resMs) return;
+          const gapMin = Math.round((resMs - regMs) / 60000);
+          if (gapMin >= 0 && gapMin <= 60) {
+            flagged.push({ ...r, regTs: regMs, resTs: resMs, gapMin });
           }
-        });
+        }));
+        flagged.sort((a, b) => a.gapMin - b.gapMin);
 
         if (flagged.length === 0) {
           host.innerHTML = "<div style='background:#f0fdf4; border:1px solid #86efac; padding:18px; border-radius:10px; text-align:center; color:#166534; font-weight:700;'>✅ नोंदणीनंतर 1 तासाच्या आत 85%+ गुण मिळवलेला संशयास्पद विद्यार्थी आढळला नाही.</div>";
@@ -1760,7 +1999,7 @@
             <td>${escapeHtml(r.t)}</td>
             <td style="font-weight:800; color:#dc2626;">${r.s} / ${r.m || 180} (${r.p}%)</td>
             <td>${formatIndianTime(r.regTs)}</td>
-            <td>${formatIndianTime(r.ts)}</td>
+            <td>${formatIndianTime(r.resTs)}</td>
             <td><span style="background:#dc2626; color:#fff; padding:2px 8px; border-radius:6px; font-weight:700;">${r.gapMin} मि.</span></td>
           </tr>`;
         });
@@ -1771,16 +2010,24 @@
           </table>`;
       }
     } catch (e) {
-      host.innerHTML = "<p style='text-align:center; color:red;'>डेटा लोड करताना त्रुटी आली.</p>";
+      host.innerHTML = "<p style='text-align:center; color:red;'>डेटा लोड करताना त्रुटी आली (कृपया Google ॲडमिन लॉगिन तपासा).</p>";
     }
   }
 
   async function deleteSingleResult(testId, key) {
     if (!(await customConfirm("हा निकाल निश्चित डिलीट करायचा आहे का?"))) return;
-    await fetch(`${DB_ROOT}/results/t${testId}/${encodeURIComponent(key)}.json`, { method: "DELETE" });
-    delete _cacheResultsByTest[testId];
-    showToast("निकाल यशस्वीरीत्या डिलीट झाला.");
-    renderToppersTab();
+    await initFirebase();
+    const colName = `results_t${testId}`;
+    try {
+      await deleteDoc(doc(db, colName, key));
+      delete _cacheResultsByTest[testId];
+      delete _cacheResultsByTest[`sus_${testId}`];
+      showToast("निकाल यशस्वीरीत्या डिलीट झाला.");
+      renderToppersTab();
+    } catch (error) {
+      showToast("निकाल डिलीट करताना त्रुटी आली.");
+      try { handleFirestoreError(error, OperationType.DELETE, `${colName}/${key}`); } catch (_) {}
+    }
   }
 
   async function deleteSelectedToppers() {
@@ -1789,24 +2036,29 @@
     if (boxes.length === 0) { showToast("डिलीट करण्यासाठी किमान एक निकाल निवडा."); return; }
     if (!(await customConfirm(`निवडलेले ${boxes.length} निकाल डिलीट करायचे आहेत का?`))) return;
 
-    await Promise.all(Array.from(boxes).map(cb =>
-      fetch(`${DB_ROOT}/results/t${testId}/${encodeURIComponent(cb.value)}.json`, { method: "DELETE" })
-    ));
-    delete _cacheResultsByTest[testId];
-    showToast("निवडलेले निकाल डिलीट झाले!");
-    renderToppersTab();
+    await initFirebase();
+    const colName = `results_t${testId}`;
+    try {
+      await Promise.all(Array.from(boxes).map(cb => deleteDoc(doc(db, colName, cb.value))));
+      delete _cacheResultsByTest[testId];
+      delete _cacheResultsByTest[`sus_${testId}`];
+      showToast("निवडलेले निकाल डिलीट झाले!");
+      renderToppersTab();
+    } catch (error) {
+      showToast("काही निकाल डिलीट करताना त्रुटी आली.");
+      try { handleFirestoreError(error, OperationType.DELETE, colName); } catch (_) {}
+    }
   }
 
   async function downloadActiveToppersExcel() {
     const testId = document.getElementById("adminTestSelector").value;
-    const testMeta = EXAM_SCHEDULE.find(t => String(t.id) === String(testId));
     try {
       const [XLSX, list] = await Promise.all([loadXlsxLib(), getResultsForTest(testId)]);
       if (list.length === 0) { showToast("डाउनलोडसाठी निकाल उपलब्ध नाहीत."); return; }
 
       const wsData = [["रँक", "विद्यार्थ्याचे नाव", "UDISE कोड", "तालुका", "गुण", "एकूण गुण", "टक्केवारी", "चाचणी वेळ", "दिनांक व वेळ"]];
       list.slice(0, 100).forEach((r, i) => {
-        wsData.push([i + 1, r.n || "-", r.u || "-", r.t || "-", r.s, r.m || 180, r.p + "%", formatDur(r.d), formatIndianTime(r.ts)]);
+        wsData.push([i + 1, r.n || "-", r.u || "-", r.t || "-", r.s, r.m || 180, r.p + "%", formatDur(r.d), formatIndianTime(r.createdAt)]);
       });
       const ws = XLSX.utils.aoa_to_sheet(wsData);
       const wb = XLSX.utils.book_new();
@@ -1817,17 +2069,17 @@
     }
   }
 
-  // === ADMIN: SHALLOW TEST-WISE STATS (Ultra-Low Quota) ===
+  // === ADMIN: SERVER AGGREGATION TEST-WISE STATS (Ultra-Low Quota: ~1 read/1000 docs!) ===
   async function openTestWiseStatsModal() {
     document.getElementById("testWiseStatsModal").style.display = "flex";
     const host = document.getElementById("testWiseStatsHost");
-    host.innerHTML = "<p style='text-align:center; padding:20px; color:#64748b;'>मोजणी सुरू आहे (Shallow Mode)...</p>";
+    host.innerHTML = "<p style='text-align:center; padding:20px; color:#64748b;'>मोजणी सुरू आहे (Quota-Safe Aggregation)...</p>";
 
     try {
+      await initFirebase();
       const counts = await Promise.all(EXAM_SCHEDULE.map(async t => {
-        const res = await fetch(`${DB_ROOT}/results/t${t.id}.json?shallow=true`);
-        const data = await res.json();
-        return { title: t.title, count: data ? Object.keys(data).length : 0 };
+        const snap = await getCountFromServer(collection(db, `results_t${t.id}`));
+        return { title: t.title, count: snap.data().count };
       }));
 
       let rows = "";
@@ -1839,69 +2091,104 @@
       rows += `<tr style="background:#f1f5f9; font-weight:800;"><td style="text-align:left;">एकूण सोडवलेल्या चाचण्या</td><td>${total}</td></tr>`;
 
       host.innerHTML = `<table class="report-table" style="margin:0;"><thead><tr><th style="text-align:left;">चाचणी</th><th>विद्यार्थी संख्या</th></tr></thead><tbody>${rows}</tbody></table>`;
-    } catch (e) {
+    } catch (error) {
       host.innerHTML = "<p style='text-align:center; color:#dc2626;'>आकडेवारी लोड करताना त्रुटी आली.</p>";
+      try { handleFirestoreError(error, OperationType.LIST, 'results_t1..t5'); } catch (_) {}
     }
   }
 
-  // === ADMIN: REGISTERED STUDENTS ===
+  // === ADMIN: REGISTERED STUDENTS (Paginated 100 per page) ===
   function openAdminRegisteredUsersModal() {
     document.getElementById("adminRegisteredUsersModal").style.display = "flex";
-    loadRegisteredUsersTable();
+    loadRegisteredUsersTable(false);
+  }
+
+  function refreshRegisteredUsersTable() {
+    _cacheStudentsList = null;
+    _cacheStudentsLastDoc = null;
+    _cacheStudentsHasMore = false;
+    loadRegisteredUsersTable(false);
   }
 
   function closeAdminRegisteredUsersModal() {
     document.getElementById("adminRegisteredUsersModal").style.display = "none";
   }
 
-  async function loadRegisteredUsersTable() {
+  async function loadRegisteredUsersTable(appendMore = false) {
     const host = document.getElementById("registeredUsersTableHost");
-    host.innerHTML = "<p style='text-align:center; padding:18px; color:#64748b;'>विद्यार्थी यादी लोड होत आहे...</p>";
+    if (!appendMore) {
+      host.innerHTML = "<p style='text-align:center; padding:18px; color:#64748b;'>विद्यार्थी यादी लोड होत आहे...</p>";
+    }
     try {
-      if (!_cacheStudents) {
-        const res = await fetch(`${DB_ROOT}/students.json`);
-        _cacheStudents = (await res.json()) || {};
-      }
-      const entries = Object.entries(_cacheStudents).map(([k, v]) => ({ key: k, ...v }));
-      entries.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      document.getElementById("adminTotalStudentsBadge").innerText = entries.length;
-
-      if (entries.length === 0) {
-        host.innerHTML = "<p style='text-align:center; padding:20px; color:#dc2626; font-weight:700;'>अद्याप कोणताही विद्यार्थी नोंदणीकृत नाही.</p>";
+      await initFirebase();
+      if (!appendMore && _cacheStudentsList) {
+        renderStudentsListIntoHost(host, _cacheStudentsList);
         return;
       }
 
-      let rows = "";
-      entries.forEach((st, idx) => {
-        rows += `<tr>
-          <td><input type="checkbox" class="student-checkbox" value="${escapeHtml(st.key)}" style="width:17px; height:17px;"></td>
-          <td style="font-weight:800;">${idx + 1}</td>
-          <td style="text-align:left; font-weight:700;">${escapeHtml(st.n)}</td>
-          <td>${escapeHtml(st.u)}</td>
-          <td>${escapeHtml(st.t)}</td>
-          <td>${formatIndianTime(st.ts)}</td>
-          <td><button onclick="deleteRegisteredUserByKey('${escapeHtml(st.key)}')" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-weight:700;">डिलीट</button></td>
-        </tr>`;
-      });
+      const pageLimit = 100;
+      const q = (appendMore && _cacheStudentsLastDoc)
+        ? query(collection(db, 'students'), orderBy('createdAt', 'desc'), startAfter(_cacheStudentsLastDoc), limit(pageLimit))
+        : query(collection(db, 'students'), orderBy('createdAt', 'desc'), limit(pageLimit));
 
-      host.innerHTML = `<table class="report-table" style="margin:0; font-size:0.86rem;">
-        <thead><tr>
-          <th><input type="checkbox" onclick="document.querySelectorAll('.student-checkbox').forEach(c=>c.checked=this.checked)"></th>
-          <th>अ.क्र.</th><th style="text-align:left;">विद्यार्थ्याचे नाव</th><th>UDISE कोड</th><th>तालुका</th><th>नोंदणी वेळ</th><th>कृती</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>`;
-    } catch (e) {
+      const snap = await getDocs(q);
+      const batch = snap.docs.map(d => ({ key: d.id, ...d.data() }));
+      _cacheStudentsLastDoc = snap.docs.length > 0 ? snap.docs[snap.docs.length - 1] : null;
+      _cacheStudentsHasMore = snap.docs.length === pageLimit;
+      _cacheStudentsList = appendMore && _cacheStudentsList ? _cacheStudentsList.concat(batch) : batch;
+
+      renderStudentsListIntoHost(host, _cacheStudentsList);
+    } catch (error) {
       host.innerHTML = "<p style='text-align:center; color:red;'>विद्यार्थी यादी लोड करताना त्रुटी आली.</p>";
+      try { handleFirestoreError(error, OperationType.LIST, 'students'); } catch (_) {}
     }
+  }
+
+  function renderStudentsListIntoHost(host, entries) {
+    if (!entries || entries.length === 0) {
+      host.innerHTML = "<p style='text-align:center; padding:20px; color:#dc2626; font-weight:700;'>अद्याप कोणताही विद्यार्थी नोंदणीकृत नाही.</p>";
+      return;
+    }
+
+    let rows = "";
+    entries.forEach((st, idx) => {
+      rows += `<tr>
+        <td><input type="checkbox" class="student-checkbox" value="${escapeHtml(st.key)}" style="width:17px; height:17px;"></td>
+        <td style="font-weight:800;">${idx + 1}</td>
+        <td style="text-align:left; font-weight:700;">${escapeHtml(st.n)}</td>
+        <td>${escapeHtml(st.u)}</td>
+        <td>${escapeHtml(st.t)}</td>
+        <td>${formatIndianTime(st.createdAt)}</td>
+        <td><button onclick="deleteRegisteredUserByKey('${escapeHtml(st.key)}')" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-weight:700;">डिलीट</button></td>
+      </tr>`;
+    });
+
+    const moreBtn = _cacheStudentsHasMore
+      ? `<div style="text-align:center; margin-top:12px;"><button class="btn-action btn-resume" onclick="loadRegisteredUsersTable(true)">पुढील 100 विद्यार्थी पहा ➔</button></div>`
+      : "";
+
+    host.innerHTML = `<table class="report-table" style="margin:0; font-size:0.86rem;">
+      <thead><tr>
+        <th><input type="checkbox" onclick="document.querySelectorAll('.student-checkbox').forEach(c=>c.checked=this.checked)"></th>
+        <th>अ.क्र.</th><th style="text-align:left;">विद्यार्थ्याचे नाव</th><th>UDISE कोड</th><th>तालुका</th><th>नोंदणी वेळ</th><th>कृती</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>${moreBtn}`;
   }
 
   async function deleteRegisteredUserByKey(key) {
     if (!(await customConfirm("हा नोंदणीकृत विद्यार्थी डिलीट करायचा आहे का?"))) return;
-    await fetch(`${DB_ROOT}/students/${encodeURIComponent(key)}.json`, { method: "DELETE" });
-    if (_cacheStudents) delete _cacheStudents[key];
-    showToast("विद्यार्थी डिलीट झाला.");
-    loadRegisteredUsersTable();
+    await initFirebase();
+    try {
+      await deleteDoc(doc(db, 'students', key));
+      if (_cacheStudentsList) _cacheStudentsList = _cacheStudentsList.filter(s => s.key !== key);
+      delete _cacheStudentById[key];
+      showToast("विद्यार्थी डिलीट झाला.");
+      loadRegisteredUsersTable(false);
+    } catch (error) {
+      showToast("विद्यार्थी डिलीट करताना त्रुटी आली.");
+      try { handleFirestoreError(error, OperationType.DELETE, `students/${key}`); } catch (_) {}
+    }
   }
 
   async function deleteSelectedRegisteredUsers() {
@@ -1909,58 +2196,70 @@
     if (boxes.length === 0) { showToast("किमान एक विद्यार्थी निवडा."); return; }
     if (!(await customConfirm(`निवडलेले ${boxes.length} विद्यार्थी डिलीट करायचे आहेत का?`))) return;
 
-    await Promise.all(Array.from(boxes).map(cb => {
-      if (_cacheStudents) delete _cacheStudents[cb.value];
-      return fetch(`${DB_ROOT}/students/${encodeURIComponent(cb.value)}.json`, { method: "DELETE" });
-    }));
-    showToast("निवडलेले विद्यार्थी डिलीट झाले!");
-    loadRegisteredUsersTable();
+    await initFirebase();
+    try {
+      const keys = Array.from(boxes).map(cb => cb.value);
+      await Promise.all(keys.map(k => deleteDoc(doc(db, 'students', k))));
+      if (_cacheStudentsList) {
+        const keySet = new Set(keys);
+        _cacheStudentsList = _cacheStudentsList.filter(s => !keySet.has(s.key));
+      }
+      keys.forEach(k => { delete _cacheStudentById[k]; });
+      showToast("निवडलेले विद्यार्थी डिलीट झाले!");
+      loadRegisteredUsersTable(false);
+    } catch (error) {
+      showToast("विद्यार्थी डिलीट करताना त्रुटी आली.");
+      try { handleFirestoreError(error, OperationType.DELETE, 'students'); } catch (_) {}
+    }
   }
 
   async function downloadSortedStudentsExcel() {
     try {
+      await initFirebase();
       const XLSX = await loadXlsxLib();
-      if (!_cacheStudents) {
-        const res = await fetch(`${DB_ROOT}/students.json`);
-        _cacheStudents = (await res.json()) || {};
+      let list = _cacheStudentsList;
+      if (!list || list.length === 0) {
+        const snap = await getDocs(query(collection(db, 'students'), orderBy('createdAt', 'desc'), limit(500)));
+        list = snap.docs.map(d => ({ key: d.id, ...d.data() }));
       }
-      const list = Object.values(_cacheStudents).sort((a, b) => (b.ts || 0) - (a.ts || 0));
       if (list.length === 0) { showToast("नोंदणीकृत विद्यार्थी नाहीत."); return; }
 
       const wsData = [["अ.क्र.", "विद्यार्थ्याचे नाव", "शाळेचा UDISE कोड", "तालुका", "नोंदणी वेळ"]];
-      list.forEach((st, idx) => wsData.push([idx + 1, st.n || "-", st.u || "-", st.t || "-", formatIndianTime(st.ts)]));
+      list.slice(0, 500).forEach((st, idx) => wsData.push([idx + 1, st.n || "-", st.u || "-", st.t || "-", formatIndianTime(st.createdAt)]));
 
       const ws = XLSX.utils.aoa_to_sheet(wsData);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "NMMS_Students");
       XLSX.writeFile(wb, "NMMS_Registered_Students_ZP_Beed.xlsx");
-    } catch (e) {
+    } catch (error) {
       showToast("एक्सेल डाउनलोड करताना त्रुटी आली.");
+      try { handleFirestoreError(error, OperationType.LIST, 'students'); } catch (_) {}
     }
   }
 
-  // === ADMIN: COMMENTS ===
+  // === ADMIN: COMMENTS (Bounded 100) ===
   async function openAdminCommentsModal() {
     document.getElementById("adminCommentsModal").style.display = "flex";
     const host = document.getElementById("commentsTableHost");
     host.innerHTML = "<p style='text-align:center; padding:18px; color:#64748b;'>अभिप्राय लोड होत आहेत...</p>";
     try {
-      const res = await fetch(`${DB_ROOT}/comments.json`);
-      const data = await res.json();
-      if (!data) {
+      await initFirebase();
+      const snap = await getDocs(query(collection(db, 'comments'), orderBy('createdAt', 'desc'), limit(100)));
+      if (snap.empty) {
         host.innerHTML = "<p style='text-align:center; padding:20px; color:#dc2626; font-weight:700;'>अद्याप कोणतेही अभिप्राय नाहीत.</p>";
         return;
       }
-      const entries = Object.entries(data).reverse();
       let rows = "";
-      entries.forEach(([key, cm], idx) => {
+      snap.docs.forEach((docSnap, idx) => {
+        const key = docSnap.id;
+        const cm = docSnap.data();
         rows += `<tr>
           <td style="font-weight:800;">${idx + 1}</td>
           <td style="text-align:left; font-weight:700;">${escapeHtml(cm.n)}</td>
           <td>${escapeHtml(cm.u)}</td>
           <td>${escapeHtml(cm.tt)}</td>
           <td style="text-align:left; color:#1e3a8a;">${escapeHtml(cm.f)}</td>
-          <td>${formatIndianTime(cm.ts)}</td>
+          <td>${formatIndianTime(cm.createdAt)}</td>
           <td><button onclick="deleteCommentEntry('${escapeHtml(key)}')" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-weight:700;">डिलीट</button></td>
         </tr>`;
       });
@@ -1968,17 +2267,71 @@
         <thead><tr><th>अ.क्र.</th><th style="text-align:left;">नाव</th><th>UDISE</th><th>चाचणी</th><th style="text-align:left;">अभिप्राय</th><th>वेळ</th><th>कृती</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
-    } catch (e) {
+    } catch (error) {
       host.innerHTML = "<p style='text-align:center; color:red;'>अभिप्राय लोड करताना त्रुटी आली.</p>";
+      try { handleFirestoreError(error, OperationType.LIST, 'comments'); } catch (_) {}
     }
   }
 
   async function deleteCommentEntry(key) {
     if (!(await customConfirm("हा अभिप्राय डिलीट करायचा आहे का?"))) return;
-    await fetch(`${DB_ROOT}/comments/${encodeURIComponent(key)}.json`, { method: "DELETE" });
-    showToast("अभिप्राय डिलीट झाला.");
-    openAdminCommentsModal();
+    await initFirebase();
+    try {
+      await deleteDoc(doc(db, 'comments', key));
+      showToast("अभिप्राय डिलीट झाला.");
+      openAdminCommentsModal();
+    } catch (error) {
+      showToast("अभिप्राय डिलीट करताना त्रुटी आली.");
+      try { handleFirestoreError(error, OperationType.DELETE, `comments/${key}`); } catch (_) {}
+    }
   }
+
+  // Expose handlers to global window for inline HTML attributes
+  Object.assign(window, {
+    handleRegistration,
+    closeWelcomeModal,
+    performLogout,
+    renderDashboard,
+    openTestGuideline,
+    cancelGuideline,
+    startExamInstant,
+    resumeTest,
+    displaySection,
+    displayAkSection,
+    goToSection,
+    markAnswer,
+    confirmSubmission,
+    closeSummaryModal,
+    executeFinalSubmission,
+    showAnswerKeyView,
+    backToResult,
+    viewQuestionPaperOnly,
+    submitStudentFeedback,
+    resolveCustomConfirm,
+    openAdminPrompt,
+    closeAdminPinModal,
+    verifyAdminPin,
+    exitAdminMode,
+    toggleGlobalTestStatus,
+    openAdminToppersModal,
+    closeAdminToppersModal,
+    switchToppersTab,
+    renderToppersTab,
+    refreshSelectedTestResults,
+    deleteSingleResult,
+    deleteSelectedToppers,
+    downloadActiveToppersExcel,
+    openTestWiseStatsModal,
+    openAdminRegisteredUsersModal,
+    refreshRegisteredUsersTable,
+    closeAdminRegisteredUsersModal,
+    loadRegisteredUsersTable,
+    deleteRegisteredUserByKey,
+    deleteSelectedRegisteredUsers,
+    downloadSortedStudentsExcel,
+    openAdminCommentsModal,
+    deleteCommentEntry
+  });
 </script>
 </body>
 </html>
