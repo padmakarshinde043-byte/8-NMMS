@@ -40,12 +40,13 @@ service cloud.firestore {
         data.n.size() <= 100 &&
         data.t is string &&
         data.t.size() >= 2 &&
-        data.t.size() <= 40;
+        data.t.size() <= 40 &&
+        (!('mb' in data) || (data.mb is string && data.mb.size() == 10 && data.mb.matches('^[0-9]{10}$')));
     }
 
     function isValidStudentCreate(data) {
       return data.keys().hasAll(['u', 'n', 't', 'createdAt']) &&
-        data.keys().hasOnly(['u', 'n', 't', 'createdAt']) &&
+        data.keys().hasOnly(['u', 'n', 't', 'mb', 'createdAt']) &&
         isValidStudentFields(data) &&
         data.createdAt is timestamp &&
         data.createdAt == request.time;
@@ -53,7 +54,7 @@ service cloud.firestore {
 
     function isValidResult(data) {
       return data.keys().hasAll(['u', 'n', 't', 's', 'm', 'p', 'pNum', 'st', 'et', 'd', 'createdAt']) &&
-        data.keys().hasOnly(['u', 'n', 't', 's', 'm', 'p', 'pNum', 'st', 'et', 'd', 'createdAt']) &&
+        data.keys().hasOnly(['u', 'n', 't', 'mb', 's', 'm', 'p', 'pNum', 'st', 'et', 'd', 'createdAt']) &&
         data.u is string &&
         data.u.size() == 11 &&
         data.u.matches('^[0-9]{11}$') &&
@@ -63,6 +64,7 @@ service cloud.firestore {
         data.t is string &&
         data.t.size() >= 2 &&
         data.t.size() <= 40 &&
+        (!('mb' in data) || (data.mb is string && data.mb.size() == 10 && data.mb.matches('^[0-9]{10}$'))) &&
         data.s is number &&
         data.s >= 0 &&
         data.s <= 500 &&

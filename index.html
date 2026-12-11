@@ -228,7 +228,7 @@
 
 <div class="main-wrapper">
 
-  <!-- विद्यार्थी नोंदणी व लॉगिन कार्ड (फक्त 3 माहिती: UDISE कोड, नाव, तालुका) -->
+  <!-- विद्यार्थी नोंदणी व लॉगिन कार्ड (UDISE कोड, नाव, तालुका व ऐच्छिक मोबाईल) -->
   <div id="registrationCard" class="card">
     <div style="text-align:center; margin-bottom:14px;">
       <h2 style="color:var(--primary); font-weight:800; font-size:1.3rem;">इयत्ता 8 वी NMMS विद्यार्थी लॉगिन</h2>
@@ -237,7 +237,7 @@
 
     <div class="district-warning-box">
       ✨ <b style="color:#ea580c; font-size:1rem;">महत्त्वाची सूचना:</b><br>
-      <span style="color:#166534; font-weight:700;">विद्यार्थ्यांनी आपल्या शाळेचा 11 अंकी यु-डायस (UDISE) कोड, विद्यार्थ्याचे संपूर्ण नाव आणि तालुका ही माहिती अचूक भरावी. एकाच शाळेच्या यु-डायस कोडवरून सर्व विद्यार्थी स्वतःचे नाव टाकून स्वतंत्रपणे चाचणी सोडवू शकतात.</span>
+      <span style="color:#166534; font-weight:700;">विद्यार्थ्यांनी आपल्या शाळेचा 11 अंकी यु-डायस (UDISE) कोड, विद्यार्थ्याचे संपूर्ण नाव, तालुका आणि (ऐच्छिक) मोबाईल क्रमांक भरावा. एकाच शाळेच्या यु-डायस कोडवरून सर्व विद्यार्थी स्वतःचे नाव टाकून स्वतंत्रपणे चाचणी सोडवू शकतात.</span>
     </div>
 
     <div class="form-group">
@@ -267,6 +267,12 @@
         <option value="केज">केज</option>
         <option value="धारूर">धारूर</option>
       </select>
+    </div>
+
+    <div class="form-group">
+      <label for="sMobile">विद्यार्थी / पालक मोबाईल क्रमांक (ऐच्छिक - 10 अंकी):</label>
+      <input type="tel" id="sMobile" maxlength="10" inputmode="numeric" placeholder="उदा. 9876543210 (ऐच्छिक)" autocomplete="tel" oninput="this.value = this.value.replace(/[\u0966-\u096F]/g, ch => String(ch.charCodeAt(0) - 0x0966)).replace(/[^0-9]/g, '')">
+      <span class="field-hint">संपर्कासाठी 10 अंकी मोबाईल क्रमांक भरण्याचा पर्याय (रिकामे सोडल्यासही चालेल).</span>
     </div>
 
     <button class="btn-main" onclick="handleRegistration()">प्रवेश करा (Login) ➔</button>
@@ -395,6 +401,13 @@
         <tr style="background:#f8fafc; font-weight:800;"><td style="text-align:left;">एकूण (Total)</td><td>180</td><td>180</td></tr>
       </tbody>
     </table>
+
+    <div id="guideMobileWrap" style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:10px; padding:12px 14px; margin:14px 0 4px 0;">
+      <label for="guideMobileInput" style="display:block; font-weight:700; color:#0f2b48; font-size:0.92rem; margin-bottom:5px;">
+        📱 विद्यार्थी / पालक मोबाईल क्रमांक (ऐच्छिक - 10 अंकी):
+      </label>
+      <input type="tel" id="guideMobileInput" maxlength="10" inputmode="numeric" placeholder="उदा. 9876543210 (ऐच्छिक)" autocomplete="tel" oninput="this.value = this.value.replace(/[\u0966-\u096F]/g, ch => String(ch.charCodeAt(0) - 0x0966)).replace(/[^0-9]/g, '')" style="width:100%; padding:10px 12px; border:1.5px solid #93c5fd; border-radius:8px; font-size:0.98rem; background:#ffffff;">
+    </div>
 
     <div style="display:flex; gap:10px; margin-top:16px;">
       <button class="btn-main" style="background:#475569; flex:1;" onclick="cancelGuideline()">रद्द करा</button>
@@ -901,6 +914,15 @@
     return { valid: true };
   }
 
+  function isValidMobile(mob) {
+    const clean = toEnglishDigits(mob).trim().replace(/[^0-9]/g, "");
+    if (!clean) return { valid: true, value: "" };
+    if (!/^\d{10}$/.test(clean) || /^(\d)\1{9}$/.test(clean)) {
+      return { valid: false, msg: "कृपया बरोबर 10 अंकी मोबाईल क्रमांक टाका किंवा रिकामा ठेवा." };
+    }
+    return { valid: true, value: clean };
+  }
+
   function formatIndianTime(ms) {
     if (!ms) return "-";
     try {
@@ -1010,8 +1032,8 @@
     }
   }
 
-  // === STUDENT REGISTRATION (फक्त UDISE कोड + नाव + तालुका) ===
-  async function registerStudentInFirestore(studentUid, udise, name, taluka) {
+  // === STUDENT REGISTRATION (UDISE कोड + नाव + तालुका + ऐच्छिक मोबाईल) ===
+  async function registerStudentInFirestore(studentUid, udise, name, taluka, mobile = "") {
     const syncFlagKey = "nmms_synced_fs_" + studentUid;
     if (localStorage.getItem(syncFlagKey)) return;
 
@@ -1019,13 +1041,16 @@
     if (!db) return;
 
     const path = `students/${studentUid}`;
+    const payload = {
+      u: udise,
+      n: name.slice(0, 100),
+      t: taluka.slice(0, 40),
+      createdAt: serverTimestamp()
+    };
+    if (mobile && /^\d{10}$/.test(mobile)) payload.mb = mobile;
+
     try {
-      await setDoc(doc(db, 'students', studentUid), {
-        u: udise,
-        n: name.slice(0, 100),
-        t: taluka.slice(0, 40),
-        createdAt: serverTimestamp()
-      });
+      await setDoc(doc(db, 'students', studentUid), payload);
       localStorage.setItem(syncFlagKey, "1");
     } catch (error) {
       // If already registered from another device, allow update is admin-only -> mark synced locally
@@ -1041,6 +1066,7 @@
     const udise = document.getElementById("sUdise").value.trim();
     const name = document.getElementById("sName").value.trim();
     const taluka = document.getElementById("sTaluka").value;
+    const rawMobile = (document.getElementById("sMobile")?.value || "").trim();
 
     const udiseCheck = isValidUdise(udise);
     if (!udiseCheck.valid) {
@@ -1059,10 +1085,17 @@
       return;
     }
 
+    const mobCheck = isValidMobile(rawMobile);
+    if (!mobCheck.valid) {
+      showToast(mobCheck.msg);
+      document.getElementById("sMobile").focus();
+      return;
+    }
+
     const studentUid = makeStudentId(udise, name);
-    loggedInUser = { uid: studentUid, udise: udise, name: name, taluka: taluka };
+    loggedInUser = { uid: studentUid, udise: udise, name: name, taluka: taluka, mobile: mobCheck.value };
     syncUserPersistentData();
-    registerStudentInFirestore(studentUid, udise, name, taluka);
+    registerStudentInFirestore(studentUid, udise, name, taluka, loggedInUser.mobile);
 
     document.getElementById("registrationCard").style.display = "none";
     document.getElementById("welcomeOfficersModal").style.display = "flex";
@@ -1087,17 +1120,20 @@
         loggedInUser.history = vault.history || {};
         loggedInUser.attempts = vault.attempts || {};
         loggedInUser.inProgress = vault.inProgress || {};
+        loggedInUser.mobile = loggedInUser.mobile || vault.mobile || "";
         saveUserVault();
       } else {
         loggedInUser.history = {};
         loggedInUser.attempts = {};
         loggedInUser.inProgress = {};
+        loggedInUser.mobile = loggedInUser.mobile || "";
         saveUserVault();
       }
     } catch (e) {
       loggedInUser.history = {};
       loggedInUser.attempts = {};
       loggedInUser.inProgress = {};
+      loggedInUser.mobile = loggedInUser.mobile || "";
     }
   }
 
@@ -1106,13 +1142,15 @@
     localStorage.setItem("nmms_vault_" + loggedInUser.uid, JSON.stringify({
       history: loggedInUser.history || {},
       attempts: loggedInUser.attempts || {},
-      inProgress: loggedInUser.inProgress || {}
+      inProgress: loggedInUser.inProgress || {},
+      mobile: loggedInUser.mobile || ""
     }));
     localStorage.setItem("nmms_beed_active_user", JSON.stringify({
       uid: loggedInUser.uid,
       udise: loggedInUser.udise,
       name: loggedInUser.name,
-      taluka: loggedInUser.taluka
+      taluka: loggedInUser.taluka,
+      mobile: loggedInUser.mobile || ""
     }));
   }
 
@@ -1135,7 +1173,8 @@
     document.getElementById("headerTestTitle").innerText = SITE_DEFAULT_TITLE;
 
     document.getElementById("displayStudentName").innerText = loggedInUser.name;
-    document.getElementById("displayStudentMeta").innerText = `UDISE: ${loggedInUser.udise} | तालुका: ${loggedInUser.taluka}`;
+    const mobText = loggedInUser.mobile ? ` | मोबाईल: ${loggedInUser.mobile}` : "";
+    document.getElementById("displayStudentMeta").innerText = `UDISE: ${loggedInUser.udise} | तालुका: ${loggedInUser.taluka}${mobText}`;
     document.getElementById("adminPanelArea").style.display = isAdminMode ? "block" : "none";
 
     const container = document.getElementById("testsScheduleList");
@@ -1330,6 +1369,9 @@
       rows += `<tr style="background:#f8fafc; font-weight:800;"><td style="text-align:left;">एकूण (Total)</td><td>${parsed.questions.length}</td><td>${parsed.maxMarks}</td></tr>`;
       document.getElementById("guideBreakdownBody").innerHTML = rows;
 
+      const guideMobEl = document.getElementById("guideMobileInput");
+      if (guideMobEl) guideMobEl.value = (loggedInUser && loggedInUser.mobile) || "";
+
       currentScreen = 'guidelines';
       history.pushState({ screen: 'guidelines' }, "");
       document.getElementById("dashboardArea").style.display = "none";
@@ -1348,6 +1390,20 @@
 
   async function startExamInstant() {
     if (!currentPendingTest) return;
+    const guideMobEl = document.getElementById("guideMobileInput");
+    if (guideMobEl) {
+      const mobCheck = isValidMobile(guideMobEl.value);
+      if (!mobCheck.valid) {
+        showToast(mobCheck.msg);
+        guideMobEl.focus();
+        return;
+      }
+      if (loggedInUser) {
+        loggedInUser.mobile = mobCheck.value;
+        saveUserVault();
+      }
+    }
+
     const btn = document.getElementById("btnStartRealExam");
     btn.disabled = true;
     btn.innerText = "चाचणी सुरू होत आहे...";
@@ -1641,6 +1697,9 @@
       d: diffSec,
       createdAt: serverTimestamp()
     };
+    if (loggedInUser.mobile && /^\d{10}$/.test(loggedInUser.mobile)) {
+      compactResult.mb = loggedInUser.mobile;
+    }
     saveResultToFirestore(testId, loggedInUser.uid, compactResult);
 
     currentScreen = 'result';
@@ -2016,6 +2075,7 @@
             <td style="font-weight:800;">#${i + 1}</td>
             <td style="text-align:left; font-weight:700;">${escapeHtml(r.n)}</td>
             <td>${escapeHtml(r.u)}</td>
+            <td>${escapeHtml(r.mb || "-")}</td>
             <td>${escapeHtml(r.t)}</td>
             <td style="font-weight:800; color:#16a34a;">${r.s} / ${r.m || 180}</td>
             <td>${r.p}%</td>
@@ -2029,7 +2089,7 @@
             <thead>
               <tr>
                 <th><input type="checkbox" onclick="document.querySelectorAll('.topper-checkbox').forEach(c=>c.checked=this.checked)"></th>
-                <th>रँक</th><th style="text-align:left;">विद्यार्थ्याचे नाव</th><th>UDISE कोड</th><th>तालुका</th><th>गुण</th><th>टक्के</th><th>वेळ</th><th>कृती</th>
+                <th>रँक</th><th style="text-align:left;">विद्यार्थ्याचे नाव</th><th>UDISE कोड</th><th>मोबाईल</th><th>तालुका</th><th>गुण</th><th>टक्के</th><th>वेळ</th><th>कृती</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
@@ -2120,9 +2180,9 @@
       const [XLSX, list] = await Promise.all([loadXlsxLib(), getResultsForTest(testId)]);
       if (list.length === 0) { showToast("डाउनलोडसाठी निकाल उपलब्ध नाहीत."); return; }
 
-      const wsData = [["रँक", "विद्यार्थ्याचे नाव", "UDISE कोड", "तालुका", "गुण", "एकूण गुण", "टक्केवारी", "चाचणी वेळ", "दिनांक व वेळ"]];
+      const wsData = [["रँक", "विद्यार्थ्याचे नाव", "UDISE कोड", "मोबाईल", "तालुका", "गुण", "एकूण गुण", "टक्केवारी", "चाचणी वेळ", "दिनांक व वेळ"]];
       list.slice(0, 100).forEach((r, i) => {
-        wsData.push([i + 1, r.n || "-", r.u || "-", r.t || "-", r.s, r.m || 180, r.p + "%", formatDur(r.d), formatIndianTime(r.createdAt)]);
+        wsData.push([i + 1, r.n || "-", r.u || "-", r.mb || "-", r.t || "-", r.s, r.m || 180, r.p + "%", formatDur(r.d), formatIndianTime(r.createdAt)]);
       });
       const ws = XLSX.utils.aoa_to_sheet(wsData);
       const wb = XLSX.utils.book_new();
@@ -2221,6 +2281,7 @@
         <td style="font-weight:800;">${idx + 1}</td>
         <td style="text-align:left; font-weight:700;">${escapeHtml(st.n)}</td>
         <td>${escapeHtml(st.u)}</td>
+        <td>${escapeHtml(st.mb || "-")}</td>
         <td>${escapeHtml(st.t)}</td>
         <td>${formatIndianTime(st.createdAt)}</td>
         <td><button onclick="deleteRegisteredUserByKey('${escapeHtml(st.key)}')" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-weight:700;">डिलीट</button></td>
@@ -2234,7 +2295,7 @@
     host.innerHTML = `<table class="report-table" style="margin:0; font-size:0.86rem;">
       <thead><tr>
         <th><input type="checkbox" onclick="document.querySelectorAll('.student-checkbox').forEach(c=>c.checked=this.checked)"></th>
-        <th>अ.क्र.</th><th style="text-align:left;">विद्यार्थ्याचे नाव</th><th>UDISE कोड</th><th>तालुका</th><th>नोंदणी वेळ</th><th>कृती</th>
+        <th>अ.क्र.</th><th style="text-align:left;">विद्यार्थ्याचे नाव</th><th>UDISE कोड</th><th>मोबाईल</th><th>तालुका</th><th>नोंदणी वेळ</th><th>कृती</th>
       </tr></thead>
       <tbody>${rows}</tbody>
     </table>${moreBtn}`;
@@ -2288,8 +2349,8 @@
       }
       if (list.length === 0) { showToast("नोंदणीकृत विद्यार्थी नाहीत."); return; }
 
-      const wsData = [["अ.क्र.", "विद्यार्थ्याचे नाव", "शाळेचा UDISE कोड", "तालुका", "नोंदणी वेळ"]];
-      list.slice(0, 500).forEach((st, idx) => wsData.push([idx + 1, st.n || "-", st.u || "-", st.t || "-", formatIndianTime(st.createdAt)]));
+      const wsData = [["अ.क्र.", "विद्यार्थ्याचे नाव", "शाळेचा UDISE कोड", "मोबाईल", "तालुका", "नोंदणी वेळ"]];
+      list.slice(0, 500).forEach((st, idx) => wsData.push([idx + 1, st.n || "-", st.u || "-", st.mb || "-", st.t || "-", formatIndianTime(st.createdAt)]));
 
       const ws = XLSX.utils.aoa_to_sheet(wsData);
       const wb = XLSX.utils.book_new();
