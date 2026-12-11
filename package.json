@@ -1,0 +1,15 @@
+{
+  "name": "nmms-zp-beed-online-test",
+  "version": "1.0.0",
+  "description": "NMMS Class 8 Practice Exam Portal - Zilla Parishad Beed (nmms.savezpschools.in)",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && echo 'Static NMMS site ready for GitHub Pages and Node server'",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

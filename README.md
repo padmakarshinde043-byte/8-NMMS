@@ -1,11 +1,12 @@
-<div align="center">
+# NMMS-ZP-BEED-ONLINE-TEST
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+इयत्ता ८ वी **NMMS (राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना परीक्षा)** सराव चाचणी वेबसाईट — जिल्हा परिषद, बीड (`nmms.savezpschools.in`).
 
-  <h1>Built with AI Studio</h2>
+## वैशिष्ट्ये
+- ५ NMMS सराव चाचण्या (`test1.json` ते `test5.json`)
+- विद्यार्थी लॉगिन: शाळेचा ११ अंकी UDISE कोड, विद्यार्थ्याचे नाव व तालुका
+- Firebase Realtime Database (`/nmms/`) मध्ये अत्यल्प डेटा वापरासह (Quota-Safe) नोंदणी व निकाल संकलन
+- GitHub Pages (`nmms.savezpschools.in`) वर थेट डिप्लॉयमेंटसाठी सज्ज
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## चाचणी JSON फाईल अपडेट कशी करावी?
+फक्त `test1.json` ते `test5.json` या फाईल्समध्ये तुमचे प्रश्न (`questions` array) अपडेट करा.

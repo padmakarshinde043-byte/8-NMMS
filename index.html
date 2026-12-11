@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2b48">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NMMS TEST ZP BEED">
+  <meta name="description" content="इयत्ता ८ वी NMMS (राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना) ऑनलाइन सराव चाचणी पोर्टल - जिल्हा परिषद, बीड (nmms.savezpschools.in)">
+  <meta property="og:title" content="NMMS शिष्यवृत्ती सराव परीक्षा (इयत्ता ८ वी) - जि. प. बीड">
+  <meta property="og:description" content="जिल्हा परिषद बीड मार्फत इयत्ता ८ वी च्या विद्यार्थ्यांसाठी वेगवान ऑनलाइन NMMS सराव चाचण्या - nmms.savezpschools.in">
+  <title>NMMS शिष्यवृत्ती सराव परीक्षा (इयत्ता ८ वी) - जि. प. बीड | nmms.savezpschools.in</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <link rel="manifest" href="data:application/manifest+json;utf-8,%7B%22name%22%3A%22NMMS%20TEST%20ZP%20BEED%22%2C%22short_name%22%3A%22NMMS%20ZP%20BEED%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%230f2b48%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22logo.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%2C%7B%22src%22%3A%22logo.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0f2b48;
+      --secondary: #1a4a75;
+      --accent: #d97706;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: 'Mukta', system-ui, -apple-system, sans-serif; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; background-color: var(--bg); color: var(--text); font-size: 16px; overflow-x: hidden; touch-action: manipulation; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    header {
+      background: linear-gradient(135deg, #091a2c 0%, #0f2b48 60%, #1a4a75 100%);
+      color: white; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 1000; box-shadow: 0 3px 12px rgba(0,0,0,0.15); border-bottom: 3px solid var(--accent); min-height: 60px;
+    }
+    .header-left { display: flex; align-items: center; }
+    .zp-brand-logo {
+      width: 46px; height: 46px; min-width: 46px; border-radius: 50%; background: #ffffff; padding: 2px;
+      border: 2px solid #fbbf24; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .zp-brand-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .header-center { text-align: center; flex: 1; padding: 0 8px; }
+    .header-center h2 { font-size: 1.15rem; color: #fef08a; font-weight: 800; line-height: 1.25; }
+    .header-center h3 { font-size: 0.86rem; color: #ffffff; font-weight: 700; margin-top: 2px; line-height: 1.25; }
+    .header-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+    .nmms-brand-badge {
+      width: 46px; height: 46px; min-width: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      color: #0f2b48; border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 800; line-height: 1; text-align: center; user-select: none;
+    }
+    .nmms-brand-badge span:first-child { font-size: 0.72rem; letter-spacing: 0.4px; }
+    .nmms-brand-badge span:last-child { font-size: 0.68rem; color: #7c2d12; margin-top: 1px; }
+    #adminStatusBadge { display: none; background: #ea580c; border: 1px solid #fef08a; color: #fff; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; cursor: pointer; }
+
+    .main-wrapper { flex: 1; max-width: 860px; width: 100%; margin: 16px auto; padding: 0 16px; }
+    .card { background: var(--card-bg); border-radius: 16px; padding: 22px; box-shadow: 0 4px 20px rgba(15, 43, 72, 0.06); margin-bottom: 16px; border: 1px solid var(--border); }
+
+    .district-warning-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #fff7ed 100%);
+      border: 2px solid #16a34a; border-left: 6px solid #ea580c;
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 18px;
+      font-size: 0.94rem; line-height: 1.55; color: #166534;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.12);
+    }
+
+    .student-bar {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); padding: 14px 18px; border-radius: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 16px; border-left: 5px solid var(--success); box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid #bbf7d0;
+    }
+    .student-bar h3 { font-size: 1.15rem; color: var(--primary); font-weight: 800; }
+    .student-bar p { font-size: 0.86rem; color: #475569; font-weight: 600; }
+
+    .btn-main {
+      width: 100%; background: linear-gradient(135deg, #1a4a75 0%, #0f2b48 100%); color: white; border: none;
+      padding: 13px 20px; border-radius: 10px; font-size: 1.05rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 43, 72, 0.2); transition: opacity 0.15s;
+    }
+    .btn-main:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-action {
+      padding: 10px 20px; border-radius: 12px; border: none; font-weight: 800; cursor: pointer; font-size: 0.95rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .btn-start { background: linear-gradient(135deg, #16a34a, #15803d); color: white; }
+    .btn-locked { background: #e2e8f0; color: #64748b; border: 1px solid #cbd5e1; cursor: not-allowed; box-shadow: none; }
+    .btn-resume { background: linear-gradient(135deg, #0284c7, #0369a1); color: white; }
+    .btn-toggle-admin { color: white; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; margin-left: 8px; }
+    .btn-logout { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 7px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; color: #334155; font-size: 0.95rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 1rem; background: #ffffff;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(26, 74, 117, 0.12);
+    }
+    .field-hint { font-size: 0.8rem; color: #64748b; margin-top: 4px; display: block; }
+
+    .test-item {
+      border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex;
+      flex-direction: column; align-items: center; text-align: center; border: 1.5px solid var(--border);
+      box-shadow: 0 4px 15px rgba(15, 43, 72, 0.05); transition: transform 0.18s;
+    }
+    .test-item:hover { transform: translateY(-2px); }
+
+    .attempt-badge-container {
+      display: flex; gap: 10px; justify-content: center; align-items: center; margin: 10px 0; flex-wrap: wrap;
+    }
+    .badge-attempt {
+      background: #ffffff; border: 1.5px solid #cbd5e1; padding: 5px 15px; border-radius: 25px; font-size: 0.9rem; font-weight: 800; color: #1e293b;
+    }
+    .badge-attempt.done { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+    .guideline-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.94rem; background: #ffffff; }
+    .guideline-table th, .guideline-table td { border: 1px solid #cbd5e1; padding: 9px 10px; text-align: center; }
+    .guideline-table th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+
+    .exam-topbar { background: #e2e8f0; padding: 12px 16px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+
+    .section-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 18px; width: 100%; }
+    .section-selector button {
+      width: 100%; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border: 2px solid #e2e8f0;
+      padding: 10px 8px; border-radius: 12px; font-weight: 700; cursor: pointer; color: #0f2b48;
+      font-size: 0.88rem; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 58px;
+      box-shadow: 0 4px 12px -4px rgba(15, 43, 72, 0.1); outline: none;
+    }
+    .section-selector button:hover { border-color: #3b82f6; }
+    .section-selector button span.sec-sub { font-size: 0.74rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+    .section-selector button.active-mat { background: linear-gradient(135deg, #0f2b48 0%, #1e3a8a 100%); color: white; border-color: #1e3a8a; }
+    .section-selector button.active-sci { background: linear-gradient(135deg, #065f46 0%, #15803d 100%); color: white; border-color: #166534; }
+    .section-selector button.active-sst { background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%); color: white; border-color: #9a3412; }
+    .section-selector button.active-math { background: linear-gradient(135deg, #701a75 0%, #a21caf 100%); color: white; border-color: #86198f; }
+    .section-selector button.active-sat { background: linear-gradient(135deg, #14532d 0%, #15803d 100%); color: white; border-color: #166534; }
+
+    .question-card { background: white; border-radius: 12px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .q-badge-box { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 3px 12px; border-radius: 8px; font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; }
+    .q-text-content { font-weight: 700; font-size: 1rem; color: var(--text); line-height: 1.45; margin-bottom: 10px; }
+    .passage-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.94rem; line-height: 1.6; color: #92400e; }
+
+    .fig-box { width: 100%; border: 2px solid #cbd5e1; background: #fff; display: flex; align-items: center; justify-content: center; margin: 8px auto; border-radius: 10px; overflow: hidden; padding: 8px; }
+    .fig-box img { max-width: 100%; height: auto; max-height: 420px; object-fit: contain; display: block; }
+
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .opt-label { display: flex; align-items: center; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; background: #fff; font-size: 0.95rem; }
+    .opt-label input { margin-right: 11px; width: 18px; height: 18px; accent-color: var(--secondary); flex-shrink: 0; }
+
+    .exp-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 0.92rem; line-height: 1.5; color: #1e3a8a; }
+
+    .section-nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed #cbd5e1; }
+    .btn-nav-prev { background: #475569; color: white; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .btn-nav-next { background: var(--secondary); color: white; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-left: auto; }
+
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 43, 72, 0.82); z-index: 3500; justify-content: center; align-items: center;
+      backdrop-filter: blur(4px); padding: 12px;
+    }
+    .modal-box {
+      background: #ffffff; border-radius: 16px; width: 100%; max-height: 92vh; overflow-y: auto;
+      padding: 20px; box-shadow: 0 12px 35px rgba(0,0,0,0.32);
+    }
+
+    .summary-table, .report-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92rem; background: #ffffff; }
+    .summary-table th, .summary-table td, .report-table th, .report-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; }
+    .summary-table th, .report-table th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+    .badge-solved { background: #dcfce7; color: #166534; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    .badge-unsolved { background: #fee2e2; color: #991b1b; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+
+    .congrats-header { font-size: 1.65rem; font-weight: 800; color: #b45309; margin-bottom: 6px; }
+    .flower-banner-box { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .flower-banner-box img { max-height: 140px; width: auto; border-radius: 14px; object-fit: contain; }
+
+    .ak-correct { background: #ecfdf5 !important; border-color: #34d399 !important; color: #065f46; font-weight: 700; }
+    .ak-student-choice { border: 2px dashed #d97706 !important; }
+
+    #appToast {
+      display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 43, 72, 0.96); color: #ffffff; padding: 11px 22px; border-radius: 28px;
+      font-size: 0.92rem; font-weight: 700; z-index: 99999; border: 1.5px solid #fbbf24;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3); max-width: 92vw; text-align: center;
+    }
+
+    footer { background: #091a2c; color: #94a3b8; text-align: center; padding: 12px 16px; font-size: 0.78rem; border-top: 2px solid #1e293b; margin-top: auto; }
+    footer span { color: #f8fafc; font-weight: 600; }
+
+    @media (max-width: 650px) {
+      body { font-size: 15px; }
+      header { padding: 7px 8px; min-height: 56px; }
+      .zp-brand-logo, .nmms-brand-badge { width: 38px; height: 38px; min-width: 38px; }
+      .header-center h2 { font-size: 0.95rem; }
+      .header-center h3 { font-size: 0.72rem; }
+      .main-wrapper { padding: 8px 8px 40px 8px; }
+      .card { padding: 15px 12px; border-radius: 12px; }
+      .student-bar { padding: 10px 12px; }
+      .student-bar h3 { font-size: 1rem; }
+      .test-item { padding: 16px 12px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .section-nav-footer { flex-direction: column; gap: 8px; }
+      .btn-nav-prev, .btn-nav-next, .btn-main { width: 100%; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="zp-brand-logo" id="secretAdminTrigger" title="जिल्हा परिषद बीड">
+      <img src="logo.png" alt="जिल्हा परिषद बीड" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/8/84/Government_of_Maharashtra.png'">
+    </div>
+  </div>
+
+  <div class="header-center">
+    <h2>जिल्हा परिषद, बीड</h2>
+    <h3 id="headerTestTitle">इयत्ता ८ वी NMMS शिष्यवृत्ती सराव परीक्षा (nmms.savezpschools.in)</h3>
+  </div>
+
+  <div class="header-right">
+    <div class="nmms-brand-badge" title="इयत्ता ८ वी NMMS शिष्यवृत्ती परीक्षा">
+      <span>NMMS</span>
+      <span>इ. ८ वी</span>
+    </div>
+    <button id="adminStatusBadge" onclick="exitAdminMode()">Admin Exit</button>
+  </div>
+</header>
+
+<div class="main-wrapper">
+
+  <!-- विद्यार्थी नोंदणी व लॉगिन कार्ड (फक्त 3 माहिती: UDISE कोड, नाव, तालुका) -->
+  <div id="registrationCard" class="card">
+    <div style="text-align:center; margin-bottom:14px;">
+      <h2 style="color:var(--primary); font-weight:800; font-size:1.3rem;">इयत्ता ८ वी NMMS विद्यार्थी लॉगिन</h2>
+      <p style="color:#64748b; font-size:0.88rem;">राष्ट्रीय आर्थिक दुर्बल घटक शिष्यवृत्ती सराव चाचणीसाठी आपली अचूक माहिती भरा</p>
+    </div>
+
+    <div class="district-warning-box">
+      ✨ <b style="color:#ea580c; font-size:1rem;">महत्त्वाची सूचना:</b><br>
+      <span style="color:#166534; font-weight:700;">विद्यार्थ्यांनी आपल्या शाळेचा ११ अंकी यु-डायस (UDISE) कोड, विद्यार्थ्याचे संपूर्ण नाव आणि तालुका ही माहिती अचूक भरावी. एकाच शाळेच्या यु-डायस कोडवरून सर्व विद्यार्थी स्वतःचे नाव टाकून स्वतंत्रपणे चाचणी सोडवू शकतात.</span>
+    </div>
+
+    <div class="form-group">
+      <label for="sUdise">शाळेचा यु-डायस कोड (11 अंकी UDISE Code):</label>
+      <input type="tel" id="sUdise" maxlength="11" inputmode="numeric" placeholder="उदा. 27270100101" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <span class="field-hint">फक्त ११ अंकी शाळेचा अचूक यु-डायस क्रमांक टाका.</span>
+    </div>
+
+    <div class="form-group">
+      <label for="sName">विद्यार्थ्याचे संपूर्ण नाव:</label>
+      <input type="text" id="sName" placeholder="उदा. आरव राजेश देशमुख" autocomplete="name">
+    </div>
+
+    <div class="form-group">
+      <label for="sTaluka">तालुका निवडा (जिल्हा बीड):</label>
+      <select id="sTaluka">
+        <option value="">-- तालुका निवडा --</option>
+        <option value="बीड">बीड</option>
+        <option value="माजलगाव">माजलगाव</option>
+        <option value="आष्टी">आष्टी</option>
+        <option value="गेवराई">गेवराई</option>
+        <option value="अंबाजोगाई">अंबाजोगाई</option>
+        <option value="परळी वैजनाथ">परळी वैजनाथ</option>
+        <option value="पाटोदा">पाटोदा</option>
+        <option value="शिरूर कासार">शिरूर कासार</option>
+        <option value="वडवणी">वडवणी</option>
+        <option value="केज">केज</option>
+        <option value="धारूर">धारूर</option>
+      </select>
+    </div>
+
+    <button class="btn-main" onclick="handleRegistration()">प्रवेश करा (Login) ➔</button>
+  </div>
+
+  <!-- वरिष्ठ अधिकाऱ्यांचे शुभेच्छा संदेश पॉप-अप -->
+  <div id="welcomeOfficersModal" class="modal-overlay" style="z-index:9999;">
+    <div style="background:#ffffff; width:100%; max-width:650px; max-height:94vh; border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,0.4); overflow:hidden; border:2px solid #cbd5e1; display:flex; flex-direction:column;">
+      <div style="background:linear-gradient(135deg, #091a2c 0%, #0f2b48 60%, #1a4a75 100%); color:white; padding:14px 16px; text-align:center; border-bottom:4px solid #d97706;">
+        <h2 style="margin:0; font-size:1.2rem; font-weight:800; color:#fef08a;">🎯 इयत्ता ८ वी NMMS सराव चाचणी प्लॅटफॉर्म - जि.प. बीड</h2>
+        <p style="margin:4px 0 0 0; font-size:0.86rem; font-weight:700; color:#f8fafc;">वरिष्ठ अधिकाऱ्यांचे प्रेरणादायी मार्गदर्शन व शुभाशीष संदेश</p>
+      </div>
+
+      <div style="padding:14px; display:flex; flex-direction:column; gap:12px; overflow-y:auto;">
+        <div style="background:#ffffff; border:1.5px solid #bfdbfe; border-left:6px solid #1e3a8a; padding:12px 14px; border-radius:14px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:66px; height:66px; min-width:66px; border-radius:50%; overflow:hidden; border:3px solid #1e3a8a; background:#e2e8f0;">
+              <img src="p1.jpeg" loading="lazy" alt="जितिन रहमान (भा.प्र.से.)" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/8/84/Government_of_Maharashtra.png'">
+            </div>
+            <div>
+              <h3 style="color:#0f2b48; font-size:1.15rem; font-weight:800; margin:0;">जितिन रहमान (भा.प्र.से.)</h3>
+              <p style="color:#1e40af; font-size:0.86rem; font-weight:700; margin:3px 0 0 0;">मुख्य कार्यकारी अधिकारी, जिल्हा परिषद बीड</p>
+            </div>
+          </div>
+          <div style="background:#fffbeb; border:1.5px solid #fde68a; border-left:4px solid #d97706; padding:10px 12px; border-radius:8px; font-size:0.9rem; font-weight:700; color:#78350f; line-height:1.5;">
+            💬 "जिल्हा परिषदेच्या ग्रामीण भागातील इयत्ता ८ वी च्या विद्यार्थ्यांना NMMS शिष्यवृत्ती परीक्षेचा उत्तम सराव व्हावा, म्हणून या ऑनलाइन चाचणीची रचना केली आहे. <b>जिद्द, चिकाटी आणि वेळेचे नियोजन</b> करून सराव करा. जिल्हा परिषद बीड नेहमी आपल्या पाठीशी आहे!"
+          </div>
+        </div>
+
+        <div style="background:#ffffff; border:1.5px solid #bbf7d0; border-left:6px solid #16a34a; padding:12px 14px; border-radius:14px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:66px; height:66px; min-width:66px; border-radius:50%; overflow:hidden; border:3px solid #16a34a; background:#e2e8f0;">
+              <img src="p2.jpeg" loading="lazy" alt="जयश्री चव्हाण" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/8/84/Government_of_Maharashtra.png'">
+            </div>
+            <div>
+              <h3 style="color:#0f2b48; font-size:1.15rem; font-weight:800; margin:0;">जयश्री चव्हाण</h3>
+              <p style="color:#15803d; font-size:0.86rem; font-weight:700; margin:3px 0 0 0;">शिक्षणाधिकारी (प्राथमिक), जिल्हा परिषद बीड</p>
+            </div>
+          </div>
+          <div style="background:#f0fdf4; border:1.5px solid #bbf7d0; border-left:4px solid #16a34a; padding:10px 12px; border-radius:8px; font-size:0.9rem; font-weight:700; color:#14532d; line-height:1.5;">
+            💬 "ग्रामीण भागातील इयत्ता ८ वी च्या विद्यार्थ्यांमध्ये स्पर्धा परीक्षेची गोडी निर्माण व्हावी व NMMS शिष्यवृत्तीत जिल्ह्याचे यश उंचावावे, यासाठी शिक्षण विभागामार्फत हा वेगवान डिजिटल उपक्रम सुरू केला आहे. <b>आत्मविश्वासाने नियमित सराव करा</b>, यश नक्कीच तुमचे असेल!"
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#f8fafc; padding:12px 16px; text-align:center; border-top:1.5px solid #e2e8f0;">
+        <button onclick="closeWelcomeModal()" class="btn-main" style="background:linear-gradient(135deg, #16a34a 0%, #15803d 100%); max-width:360px;">
+          🎯 NMMS चाचण्या सुरू करा ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- डॅशबोर्ड -->
+  <div id="dashboardArea" style="display:none;">
+    <div class="student-bar">
+      <div>
+        <h3 id="displayStudentName"></h3>
+        <p id="displayStudentMeta"></p>
+      </div>
+      <button class="btn-logout" onclick="performLogout()">लॉग आउट</button>
+    </div>
+
+    <!-- ॲडमिन नियंत्रण कक्ष (On-Demand Quota-Safe) -->
+    <div id="adminPanelArea" style="display:none; background:#fff7ed; border:2px solid #ea580c; border-radius:14px; padding:16px; margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="color:#c2410c; font-weight:800; font-size:1.1rem;">⚙️ NMMS ॲडमिन नियंत्रण कक्ष</h3>
+        <div style="font-size:0.85rem; font-weight:700; color:#0f2b48;">
+          एकूण नोंदणीकृत विद्यार्थी: <span id="adminTotalStudentsBadge" style="background:#0f2b48; color:#fff; padding:2px 9px; border-radius:10px;">—</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <button class="btn-action btn-resume" onclick="openAdminToppersModal()">🏆 Top 50 / 100 व पडताळणी</button>
+        <button class="btn-action" style="background:#ea580c; color:#fff;" onclick="openTestWiseStatsModal()">📊 चाचणी निहाय संख्या</button>
+        <button class="btn-action" style="background:#dc2626; color:#fff;" onclick="openAdminRegisteredUsersModal()">👥 नोंदणीकृत विद्यार्थी</button>
+        <button class="btn-action" style="background:#0284c7; color:#fff;" onclick="openAdminCommentsModal()">💬 अभिप्राय (Comments)</button>
+        <button class="btn-action btn-start" onclick="downloadSortedStudentsExcel()">📥 विद्यार्थी एक्सेल</button>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:6px;">
+      <h3 style="color:var(--primary); font-weight:800; font-size:1.08rem;">
+        इयत्ता ८ वी NMMS सराव चाचण्यांची सूची (एकूण ५ चाचण्या)
+      </h3>
+    </div>
+
+    <div id="testsScheduleList"></div>
+  </div>
+
+  <!-- सूचना स्क्रीन -->
+  <div id="guidelinesArea" style="display:none;" class="card">
+    <div style="text-align:center; border-bottom:2px solid var(--border); padding-bottom:12px; margin-bottom:14px;">
+      <h2 id="guideTestTitle" style="color:var(--primary); font-weight:800; font-size:1.3rem;"></h2>
+      <p style="color:#64748b; font-size:0.9rem;">इयत्ता ८ वी NMMS (राष्ट्रीय आर्थिक दुर्बल घटक शिष्यवृत्ती) सराव चाचणी - स्वरूप व सूचना</p>
+    </div>
+
+    <div id="guideSummaryBar" style="background:#f1f5f9; padding:12px; border-radius:10px; margin-bottom:14px; border-left:4px solid var(--secondary); font-size:0.95rem; font-weight:700; color:var(--primary);">
+      ⏱️ एकूण वेळ: 180 मिनिटे | 📝 एकूण प्रश्न: 180 (MAT + SAT) | 🎯 एकूण गुण: 180
+    </div>
+
+    <div style="background:#fff1f2; border:1.5px solid #fecdd3; border-left:5px solid #e11d48; border-radius:10px; padding:12px 14px; margin-bottom:14px; font-size:0.9rem; font-weight:700; color:#9f1239;">
+      ⚠️ <b>महत्त्वाची सूचना:</b> या चाचणीसाठी तुम्हाला फक्त <b>एकच प्रयत्न (Only One Attempt)</b> दिला जाईल! त्यामुळे शांतपणे व काळजीपूर्वक सोडवा.
+    </div>
+
+    <div style="background:#fffbeb; border:1.5px solid #fde68a; border-left:5px solid #d97706; border-radius:10px; padding:12px 14px; margin-bottom:14px; font-size:0.9rem; color:#92400e; line-height:1.55;">
+      📌 <b>परीक्षेसाठी नियम:</b><br>
+      1. चाचणी सोडवताना कॅल्क्युलेटर किंवा इतर इलेक्ट्रॉनिक साधनांचा वापर करू नये.<br>
+      2. कच्च्या कामासाठी स्वतःजवळ कोरा कागद आणि पेन ठेवावा.<br>
+      3. तुमची उत्तरे मोबाईलवर आपोआप सेव्ह होतात, त्यामुळे इंटरनेट बंद पडले तरी पेपर सुरक्षित राहतो.
+    </div>
+
+    <h4 style="color:var(--primary); font-weight:800; margin-bottom:6px;">NMMS परीक्षा विषय नियोजन व गुणभार:</h4>
+    <table class="guideline-table">
+      <thead>
+        <tr>
+          <th>पेपर / विषय</th>
+          <th>प्रश्न संख्या</th>
+          <th>गुण</th>
+        </tr>
+      </thead>
+      <tbody id="guideBreakdownBody">
+        <tr><td style="text-align:left; font-weight:600;">पेपर १: MAT - बौद्धिक क्षमता चाचणी (Mental Ability)</td><td>90</td><td>90</td></tr>
+        <tr><td style="text-align:left; font-weight:600;">पेपर २ (SAT): सामान्य विज्ञान (Science)</td><td>35</td><td>35</td></tr>
+        <tr><td style="text-align:left; font-weight:600;">पेपर २ (SAT): समाजशास्त्र (इतिहास, भूगोल, नागरिकशास्त्र)</td><td>35</td><td>35</td></tr>
+        <tr><td style="text-align:left; font-weight:600;">पेपर २ (SAT): गणित (Mathematics)</td><td>20</td><td>20</td></tr>
+        <tr style="background:#f8fafc; font-weight:800;"><td style="text-align:left;">एकूण (Total)</td><td>180</td><td>180</td></tr>
+      </tbody>
+    </table>
+
+    <div style="display:flex; gap:10px; margin-top:16px;">
+      <button class="btn-main" style="background:#475569; flex:1;" onclick="cancelGuideline()">रद्द करा</button>
+      <button id="btnStartRealExam" class="btn-main" style="background:var(--success); flex:2;" onclick="startExamInstant()">
+        चाचणी सुरू करा ➔
+      </button>
+    </div>
+  </div>
+
+  <!-- परीक्षा परिसर -->
+  <div id="testArena" style="display:none;" class="card">
+    <div class="exam-topbar">
+      <div>
+        <h3 id="activeExamLabel" style="font-weight:800; color:var(--primary); font-size:1rem;"></h3>
+        <span id="activeExamMeta" style="font-size:0.82rem; color:#475569; font-weight:600;"></span>
+      </div>
+      <div style="font-weight:800; color:var(--danger); background:#ffffff; padding:6px 12px; border-radius:8px; border:2px solid #ef4444; font-size:1.15rem;">
+        ⏱️ <span id="clockDisplay">180:00</span>
+      </div>
+    </div>
+
+    <div id="examSectionTabs" class="section-selector"></div>
+    <div id="questionsHost"></div>
+    <div id="sectionNavFooter" class="section-nav-footer"></div>
+  </div>
+
+  <!-- निकाल स्क्रीन -->
+  <div id="resultCertArea" style="display:none; text-align:center;" class="card">
+    <div style="text-align:center; padding:8px 0;">
+      <div class="flower-banner-box">
+        <img src="flower1.jpg" loading="lazy" alt="अभिनंदन पुष्पगुच्छ" onerror="this.style.display='none';">
+      </div>
+      <div class="congrats-header">🎉 मनःपूर्वक अभिनंदन! 🎉</div>
+      <p style="font-size:1.05rem; font-weight:700; color:#0f2b48;">आपली इयत्ता ८ वी NMMS सराव चाचणी यशस्वीरीत्या पूर्ण झाली आहे!</p>
+    </div>
+
+    <div id="resultTestTitleHeader" style="font-size:1.3rem; font-weight:800; color:var(--primary); margin:8px 0 4px 0;"></div>
+
+    <div style="font-size:1.55rem; font-weight:800; color:var(--secondary); margin:12px 0;">
+      प्राप्त गुण: <span id="cScore">0</span> / <span id="cMaxMarks">180</span> (<span id="cPerc">0</span>%)
+    </div>
+
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>विषय / घटक</th>
+          <th>एकूण प्रश्न</th>
+          <th>बरोबर</th>
+          <th>मिळालेले गुण</th>
+        </tr>
+      </thead>
+      <tbody id="cReportCardBody"></tbody>
+    </table>
+
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; justify-content:center;">
+      <button class="btn-action" style="background:var(--secondary); color:white;" onclick="showAnswerKeyView()">
+        📝 Answer Key (उत्तरपत्रिका) पहा
+      </button>
+      <button class="btn-action" style="background:#475569; color:white;" onclick="renderDashboard()">
+        डॅशबोर्डवर परत जा
+      </button>
+    </div>
+
+    <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:16px; margin:18px 0; text-align:left;">
+      <h4 style="color:var(--primary); font-weight:800; margin-bottom:6px; font-size:1.02rem;">📝 अभिप्राय आणि सूचना (Feedback):</h4>
+      <p style="font-size:0.84rem; color:#64748b; margin-bottom:10px;">तुम्हाला ही NMMS चाचणी कशी वाटली? प्रश्नांमध्ये काही सुधारणा हवी असल्यास येथे लिहा.</p>
+      <textarea id="studentFeedbackInput" rows="3" placeholder="तुमचा अभिप्राय येथे लिहा..." style="width:100%; padding:10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.95rem; margin-bottom:10px;"></textarea>
+      <button class="btn-action btn-start" onclick="submitStudentFeedback()">अभिप्राय पाठवा ➔</button>
+    </div>
+  </div>
+
+  <!-- उत्तरपत्रिका व रिव्ह्यू -->
+  <div id="answerKeyArea" style="display:none;" class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:2px solid #cbd5e1; padding-bottom:10px; flex-wrap:wrap; gap:8px;">
+      <div>
+        <h3 id="akTitle" style="color:var(--primary); font-weight:800; font-size:1.15rem;">सविस्तर Answer Key व विश्लेषण</h3>
+        <span id="akSubtitle" style="font-size:0.82rem; color:#64748b; font-weight:600;"></span>
+      </div>
+      <button id="akBackBtn" class="btn-action btn-start" style="padding:7px 14px;" onclick="backToResult()">निकाल पानावर जा</button>
+    </div>
+
+    <div id="akSectionTabs" class="section-selector"></div>
+    <div id="akQuestionsHost"></div>
+  </div>
+</div>
+
+<!-- सबमिट गोषवारा मोडल -->
+<div id="summaryModalOverlay" class="modal-overlay" style="z-index:2500;">
+  <div class="modal-box" style="max-width:520px; border-top:5px solid var(--accent);">
+    <div style="text-align:center; margin-bottom:10px;">
+      <h3 style="color:var(--primary); font-weight:800; font-size:1.2rem;">📊 चाचणी सोडवल्याचा गोषवारा</h3>
+    </div>
+    <table class="summary-table">
+      <thead>
+        <tr><th style="text-align:left;">परीक्षा विभाग</th><th>एकूण</th><th>सोडवले</th><th>शिल्लक</th></tr>
+      </thead>
+      <tbody id="summaryTableBody"></tbody>
+    </table>
+    <div id="summaryAlertBox" style="padding:10px; border-radius:8px; font-size:0.9rem; font-weight:700; text-align:center; margin-bottom:14px;"></div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-main" style="background:#475569; flex:1;" onclick="closeSummaryModal()">⬅ पुन्हा तपासा</button>
+      <button class="btn-main" style="background:var(--danger); flex:1.2;" onclick="executeFinalSubmission()">✓ अंतिम सबमिट करा</button>
+    </div>
+  </div>
+</div>
+
+<!-- ॲडमिन पिन मोडल (Native prompt ऐवजी सुरक्षित मोडल) -->
+<div id="adminPinModal" class="modal-overlay" style="z-index:4500;">
+  <div class="modal-box" style="max-width:380px; border-top:5px solid #ea580c; text-align:center;">
+    <h3 style="color:var(--primary); font-weight:800; font-size:1.15rem; margin-bottom:10px;">🔐 ॲडमिन लॉगिन</h3>
+    <p style="font-size:0.86rem; color:#64748b; margin-bottom:12px;">कृपया ॲडमिन गुप्त पिन टाका:</p>
+    <input type="password" id="adminPinInput" inputmode="numeric" maxlength="10" placeholder="गुप्त पिन" style="width:100%; padding:11px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1.1rem; text-align:center; letter-spacing:4px; margin-bottom:14px;" onkeydown="if(event.key==='Enter') verifyAdminPin()">
+    <div style="display:flex; gap:10px;">
+      <button class="btn-main" style="background:#475569; flex:1;" onclick="closeAdminPinModal()">रद्द करा</button>
+      <button class="btn-main" style="background:#ea580c; flex:1;" onclick="verifyAdminPin()">प्रवेश करा</button>
+    </div>
+  </div>
+</div>
+
+<!-- कन्फर्म डायलॉग मोडल (Native confirm ऐवजी) -->
+<div id="customConfirmModal" class="modal-overlay" style="z-index:4600;">
+  <div class="modal-box" style="max-width:420px; border-top:5px solid var(--secondary); text-align:center;">
+    <h3 id="confirmModalTitle" style="color:var(--primary); font-weight:800; font-size:1.12rem; margin-bottom:10px;">पुष्टी करा</h3>
+    <p id="confirmModalMsg" style="font-size:0.95rem; color:#334155; line-height:1.5; margin-bottom:18px; white-space:pre-line;"></p>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-main" style="background:#64748b; flex:1;" onclick="resolveCustomConfirm(false)">नाही</button>
+      <button class="btn-main" style="background:var(--danger); flex:1;" onclick="resolveCustomConfirm(true)">होय</button>
+    </div>
+  </div>
+</div>
+
+<!-- ॲडमिन Top 50/100 व संशयास्पद पडताळणी मोडल -->
+<div id="adminToppersModal" class="modal-overlay" style="z-index:3900;">
+  <div class="modal-box" style="max-width:980px; border-top:5px solid #1d4ed8;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:2px solid #e2e8f0; padding-bottom:10px; flex-wrap:wrap; gap:8px;">
+      <h3 style="color:#0f2b48; font-weight:800; font-size:1.15rem;">🏆 NMMS गुणवंत यादी व वेळ पडताळणी (Per-Test Quota-Safe)</h3>
+      <button onclick="closeAdminToppersModal()" style="background:#fee2e2; color:#991b1b; border:none; padding:5px 12px; border-radius:8px; font-weight:800; cursor:pointer;">✕ बंद करा</button>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center; flex-wrap:wrap;">
+      <label style="font-weight:700; color:#334155;">चाचणी निवडा:</label>
+      <select id="adminTestSelector" onchange="renderToppersTab()" style="padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-weight:700;"></select>
+      <button class="btn-action" style="background:#dc2626; color:#fff; padding:8px 12px; font-size:0.86rem;" onclick="deleteSelectedToppers()">🗑️ निवडलेले डिलीट</button>
+      <button class="btn-action btn-start" style="padding:8px 12px; font-size:0.86rem;" onclick="downloadActiveToppersExcel()">📥 एक्सेल डाउनलोड</button>
+      <button onclick="refreshSelectedTestResults()" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700;">↻ ताजा डेटा</button>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:12px; border-bottom:2px solid #cbd5e1; padding-bottom:8px; flex-wrap:wrap;">
+      <button id="tabBtnTop100" onclick="switchToppersTab('top100')" style="padding:8px 14px; border-radius:8px; border:none; font-weight:800; cursor:pointer; font-size:0.88rem; background:#1d4ed8; color:#fff;">🏆 Top 100 गुणवंत (वेळेसह)</button>
+      <button id="tabBtnSuspicious" onclick="switchToppersTab('suspicious')" style="padding:8px 14px; border-radius:8px; border:none; font-weight:800; cursor:pointer; font-size:0.88rem; background:#f1f5f9; color:#334155;">🚨 नोंदणीनंतर १ तासात ८५%+ (संशयास्पद)</button>
+    </div>
+
+    <div id="toppersTableHost" style="overflow-x:auto;"></div>
+  </div>
+</div>
+
+<!-- ॲडमिन चाचणी निहाय संख्या मोडल (Shallow Read) -->
+<div id="testWiseStatsModal" class="modal-overlay" style="z-index:3950;">
+  <div class="modal-box" style="max-width:560px; border-top:5px solid #ea580c;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
+      <h3 style="color:#0f2b48; font-weight:800; font-size:1.15rem;">📊 चाचणी निहाय विद्यार्थी संख्या (अत्यल्प डेटा वापर)</h3>
+      <button onclick="document.getElementById('testWiseStatsModal').style.display='none'" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 10px; border-radius:8px; font-weight:800; cursor:pointer;">✕ बंद करा</button>
+    </div>
+    <div id="testWiseStatsHost"></div>
+  </div>
+</div>
+
+<!-- ॲडमिन नोंदणीकृत विद्यार्थी मोडल -->
+<div id="adminRegisteredUsersModal" class="modal-overlay" style="z-index:3800;">
+  <div class="modal-box" style="max-width:860px; border-top:5px solid #dc2626;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:2px solid #e2e8f0; padding-bottom:10px; flex-wrap:wrap; gap:8px;">
+      <h3 style="color:#dc2626; font-weight:800; font-size:1.15rem;">👥 नोंदणीकृत विद्यार्थी व्यवस्थापन (UDISE कोडसह)</h3>
+      <button onclick="closeAdminRegisteredUsersModal()" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 10px; border-radius:8px; font-weight:800; cursor:pointer;">✕ बंद करा</button>
+    </div>
+    <div style="display:flex; gap:8px; margin-bottom:12px; align-items:center; flex-wrap:wrap;">
+      <button class="btn-action" style="background:#dc2626; color:#fff; padding:8px 12px; font-size:0.86rem;" onclick="deleteSelectedRegisteredUsers()">🗑️ निवडलेले डिलीट</button>
+      <button class="btn-action btn-start" style="padding:8px 12px; font-size:0.86rem;" onclick="downloadSortedStudentsExcel()">📥 एक्सेल डाउनलोड</button>
+      <button onclick="_cacheStudents=null; loadRegisteredUsersTable();" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700;">↻ ताजा डेटा</button>
+    </div>
+    <div id="registeredUsersTableHost" style="overflow-x:auto;"></div>
+  </div>
+</div>
+
+<!-- ॲडमिन अभिप्राय मोडल -->
+<div id="adminCommentsModal" class="modal-overlay" style="z-index:3850;">
+  <div class="modal-box" style="max-width:860px; border-top:5px solid #0284c7;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:2px solid #e2e8f0; padding-bottom:10px;">
+      <h3 style="color:#0284c7; font-weight:800; font-size:1.15rem;">💬 विद्यार्थ्यांचे अभिप्राय व सूचना</h3>
+      <button onclick="document.getElementById('adminCommentsModal').style.display='none'" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 10px; border-radius:8px; font-weight:800; cursor:pointer;">✕ बंद करा</button>
+    </div>
+    <div id="commentsTableHost" style="overflow-x:auto;"></div>
+  </div>
+</div>
+
+<div id="appToast"></div>
+
+<footer>
+  <p>© <span>nmms.savezpschools.in</span> | जिल्हा परिषद, बीड (इयत्ता ८ वी NMMS) | तांत्रिक अडचणी करता संपर्क: <span>7219123699</span></p>
+</footer>
+
+<script>
+  // === 1. FIREBASE CONFIGURATION (Dedicated /nmms/ namespace - Quota-Safe Architecture) ===
+  const firebaseConfig = {
+    apiKey: "AIzaSyCaJQasvwlIsdt84xyjLvon6-8ASJ7vjtY",
+    authDomain: "nvs-zp-beed-online-test.firebaseapp.com",
+    databaseURL: "https://nvs-zp-beed-online-test-default-rtdb.firebaseio.com",
+    projectId: "nvs-zp-beed-online-test",
+    storageBucket: "nvs-zp-beed-online-test.firebasestorage.app",
+    messagingSenderId: "840895898271",
+    appId: "1:840895898271:web:a499e8b5adcb411c7fb8aa"
+  };
+
+  // स्वतंत्र /nmms नोड वापरल्याने जुना डेटा डाऊनलोड होत नाही व कोटा वाचतो
+  const DB_ROOT = firebaseConfig.databaseURL + "/nmms";
+  const SITE_DEFAULT_TITLE = "इयत्ता ८ वी NMMS शिष्यवृत्ती सराव परीक्षा (nmms.savezpschools.in)";
+
+  // फक्त ५ NMMS सराव चाचण्या (JSON फाईल्स नंतर अपडेट केल्यावर आपोआप सुरू होतील)
+  const EXAM_SCHEDULE = [
+    { id: 1, title: "NMMS सराव चाचणी क्र. 01", subtitle: "इयत्ता ८ वी | MAT + SAT सराव", file: "test1.json" },
+    { id: 2, title: "NMMS सराव चाचणी क्र. 02", subtitle: "इयत्ता ८ वी | MAT + SAT सराव", file: "test2.json" },
+    { id: 3, title: "NMMS सराव चाचणी क्र. 03", subtitle: "इयत्ता ८ वी | MAT + SAT सराव", file: "test3.json" },
+    { id: 4, title: "NMMS सराव चाचणी क्र. 04", subtitle: "इयत्ता ८ वी | MAT + SAT सराव", file: "test4.json" },
+    { id: 5, title: "NMMS सराव चाचणी क्र. 05", subtitle: "इयत्ता ८ वी | MAT + SAT सराव", file: "test5.json" }
+  ];
+
+  const SECTION_META = {
+    mat:  { label: "MAT: बौद्धिक क्षमता", activeClass: "active-mat" },
+    sci:  { label: "SAT: सामान्य विज्ञान", activeClass: "active-sci" },
+    sst:  { label: "SAT: समाजशास्त्र", activeClass: "active-sst" },
+    math: { label: "SAT: गणित", activeClass: "active-math" },
+    sat:  { label: "SAT: शालेय क्षमता", activeClass: "active-sat" }
+  };
+
+  const TEST_CARD_COLORS = [
+    { bg: '#eff6ff', border: '#93c5fd' },
+    { bg: '#f0fdf4', border: '#86efac' },
+    { bg: '#fffbeb', border: '#fcd34d' },
+    { bg: '#fdf4ff', border: '#e879f9' },
+    { bg: '#fff1f2', border: '#fda4af' }
+  ];
+
+  // State
+  let loggedInUser = null;
+  let isAdminMode = false;
+  let globalUnlockedTests = {};
+  let currentPendingTest = null;
+  let currentQuizData = null;
+  let quizInterval = null;
+  let recordedChoices = {};
+  let activeSections = [];
+  let selectedSection = 'mat';
+  let akSelectedSection = 'mat';
+  let akReviewOnlyMode = false;
+  let currentScreen = 'login';
+  let currentExamStartMs = null;
+  let currentExamStartStr = "";
+
+  // On-Demand Caches (Zero unnecessary Firebase reads)
+  const loadedExams = {};
+  let _cacheStudents = null;
+  const _cacheResultsByTest = {};
+  let _activeToppersTab = "top100";
+  let _xlsxPromise = null;
+  let _confettiPromise = null;
+  let _confirmResolver = null;
+
+  let lastBackPressTime = 0;
+  let logoTapCount = 0;
+  let logoTapTimeout = null;
+  let toastTimer = null;
+
+  // === HELPERS ===
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function showToast(msg, duration = 2600) {
+    const toast = document.getElementById("appToast");
+    if (!toast) return;
+    toast.innerText = msg;
+    toast.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.style.display = "none"; }, duration);
+  }
+
+  function customConfirm(message, title = "पुष्टी करा") {
+    return new Promise((resolve) => {
+      _confirmResolver = resolve;
+      document.getElementById("confirmModalTitle").innerText = title;
+      document.getElementById("confirmModalMsg").innerText = message;
+      document.getElementById("customConfirmModal").style.display = "flex";
+    });
+  }
+
+  function resolveCustomConfirm(val) {
+    document.getElementById("customConfirmModal").style.display = "none";
+    if (_confirmResolver) {
+      const fn = _confirmResolver;
+      _confirmResolver = null;
+      fn(val);
+    }
+  }
+
+  function loadXlsxLib() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (!_xlsxPromise) {
+      _xlsxPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+        s.onload = () => resolve(window.XLSX);
+        s.onerror = () => reject(new Error("XLSX load failed"));
+        document.head.appendChild(s);
+      });
+    }
+    return _xlsxPromise;
+  }
+
+  function loadConfettiLib() {
+    if (window.confetti) return Promise.resolve(window.confetti);
+    if (!_confettiPromise) {
+      _confettiPromise = new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js";
+        s.onload = () => resolve(window.confetti);
+        s.onerror = () => resolve(null);
+        document.head.appendChild(s);
+      });
+    }
+    return _confettiPromise;
+  }
+
+  function makeStudentId(udise, name) {
+    const cleanUdise = String(udise || "").replace(/[^0-9]/g, "");
+    const cleanName = String(name || "").trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, "_").replace(/^_+|_+$/g, "");
+    return `${cleanUdise}_${cleanName}`;
+  }
+
+  function isValidUdise(code) {
+    if (!/^\d{11}$/.test(code)) {
+      return { valid: false, msg: "शाळेचा यु-डायस (UDISE) कोड बरोबर ११ अंकी असावा." };
+    }
+    if (/^(\d)\1{10}$/.test(code)) {
+      return { valid: false, msg: "कृपया शाळेचा खरा ११ अंकी यु-डायस कोड टाका." };
+    }
+    return { valid: true };
+  }
+
+  function formatIndianTime(ms) {
+    if (!ms) return "-";
+    try {
+      return new Date(ms).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" });
+    } catch (e) {
+      return new Date(ms).toLocaleString();
+    }
+  }
+
+  // === INIT (0 भारी फाईल्स प्रीलोड नाहीत - तात्काळ लोड!) ===
+  window.addEventListener("DOMContentLoaded", () => {
+    fetchGlobalLockStatusCached();
+
+    const stored = localStorage.getItem("nmms_beed_active_user");
+    if (stored) {
+      try {
+        loggedInUser = JSON.parse(stored);
+        if (loggedInUser && loggedInUser.udise && loggedInUser.name) {
+          syncUserPersistentData();
+          renderDashboard();
+        }
+      } catch (e) {
+        localStorage.removeItem("nmms_beed_active_user");
+      }
+    }
+
+    const logoEl = document.getElementById("secretAdminTrigger");
+    if (logoEl) {
+      logoEl.addEventListener("click", () => {
+        logoTapCount++;
+        clearTimeout(logoTapTimeout);
+        logoTapTimeout = setTimeout(() => { logoTapCount = 0; }, 700);
+        if (logoTapCount >= 3) { logoTapCount = 0; openAdminPrompt(); }
+      });
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) || (e.altKey && (e.key === 'A' || e.key === 'a'))) {
+        e.preventDefault();
+        openAdminPrompt();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && currentScreen === 'exam') saveCurrentExamProgress();
+    });
+    window.addEventListener("blur", () => {
+      if (currentScreen === 'exam') saveCurrentExamProgress();
+    });
+
+    history.replaceState({ screen: 'init' }, "");
+    window.addEventListener("popstate", async () => {
+      if (currentScreen === 'exam') {
+        const leave = await customConfirm("तुम्हाला चाचणी सोडून डॅशबोर्डवर परत जायचे आहे का?\n(तुमची उत्तरे आणि शिल्लक वेळ सुरक्षित राहील.)");
+        if (leave) {
+          clearInterval(quizInterval);
+          saveCurrentExamProgress();
+          currentQuizData = null;
+          renderDashboard();
+        } else {
+          history.pushState({ screen: 'exam' }, "");
+        }
+      } else if (currentScreen === 'guidelines') { cancelGuideline(); }
+      else if (currentScreen === 'summary') { closeSummaryModal(); }
+      else if (currentScreen === 'answerkey') { akReviewOnlyMode ? renderDashboard() : backToResult(); }
+      else if (currentScreen === 'result') { renderDashboard(); }
+      else {
+        const now = Date.now();
+        if (now - lastBackPressTime < 2000) { history.back(); }
+        else { lastBackPressTime = now; showToast("बाहेर पडण्यासाठी पुन्हा एकदा Back दाबा"); history.pushState({ screen: 'root' }, ""); }
+      }
+    });
+  });
+
+  // 5-मिनिटे sessionStorage कॅशसह Lock Status (~40 bytes फक्त!)
+  function fetchGlobalLockStatusCached(force = false) {
+    const cacheKey = "nmms_locks_cache_v1";
+    if (!force) {
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+        if (cached && (Date.now() - cached.ts < 5 * 60 * 1000)) {
+          globalUnlockedTests = cached.data || {};
+          return;
+        }
+      } catch (e) {}
+    }
+
+    fetch(`${DB_ROOT}/unlocked_tests.json`)
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        globalUnlockedTests = data || {};
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: globalUnlockedTests })); } catch (e) {}
+        if (loggedInUser && currentScreen === 'dashboard') renderDashboard();
+      })
+      .catch(() => {});
+  }
+
+  // === STUDENT REGISTRATION (फक्त UDISE कोड + नाव + तालुका) ===
+  function handleRegistration() {
+    const udise = document.getElementById("sUdise").value.trim();
+    const name = document.getElementById("sName").value.trim();
+    const taluka = document.getElementById("sTaluka").value;
+
+    const udiseCheck = isValidUdise(udise);
+    if (!udiseCheck.valid) {
+      showToast(udiseCheck.msg);
+      document.getElementById("sUdise").focus();
+      return;
+    }
+    if (!name || name.length < 3) {
+      showToast("कृपया विद्यार्थ्याचे संपूर्ण नाव टाका (किमान ३ अक्षरे).");
+      document.getElementById("sName").focus();
+      return;
+    }
+    if (!taluka) {
+      showToast("कृपया तालुका निवडा.");
+      document.getElementById("sTaluka").focus();
+      return;
+    }
+
+    const studentUid = makeStudentId(udise, name);
+    loggedInUser = { uid: studentUid, udise: udise, name: name, taluka: taluka };
+    syncUserPersistentData();
+
+    // Quota-Safe: एकाच डिव्हाइसवरून पुन्हा लॉगिन केल्यास Firebase ला अतिरिक्त Write पाठवणे टाळणे
+    const syncFlagKey = "nmms_synced_" + studentUid;
+    if (!localStorage.getItem(syncFlagKey)) {
+      fetch(`${DB_ROOT}/students/${encodeURIComponent(studentUid)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ u: udise, n: name, t: taluka, ts: Date.now() })
+      }).then(res => {
+        if (res.ok) localStorage.setItem(syncFlagKey, "1");
+      }).catch(() => {});
+    }
+
+    document.getElementById("registrationCard").style.display = "none";
+    document.getElementById("welcomeOfficersModal").style.display = "flex";
+  }
+
+  function closeWelcomeModal() {
+    document.getElementById("welcomeOfficersModal").style.display = "none";
+    renderDashboard();
+  }
+
+  function syncUserPersistentData() {
+    if (!loggedInUser || !loggedInUser.udise || !loggedInUser.name) return;
+    const studentUid = loggedInUser.uid || makeStudentId(loggedInUser.udise, loggedInUser.name);
+    loggedInUser.uid = studentUid;
+    try {
+      const vault = JSON.parse(localStorage.getItem("nmms_vault_" + studentUid) || "null");
+      if (vault) {
+        loggedInUser.history = vault.history || {};
+        loggedInUser.attempts = vault.attempts || {};
+        loggedInUser.inProgress = vault.inProgress || {};
+      } else {
+        loggedInUser.history = {};
+        loggedInUser.attempts = {};
+        loggedInUser.inProgress = {};
+        saveUserVault();
+      }
+    } catch (e) {
+      loggedInUser.history = {};
+      loggedInUser.attempts = {};
+      loggedInUser.inProgress = {};
+    }
+  }
+
+  function saveUserVault() {
+    if (!loggedInUser || !loggedInUser.uid) return;
+    localStorage.setItem("nmms_vault_" + loggedInUser.uid, JSON.stringify({
+      history: loggedInUser.history || {},
+      attempts: loggedInUser.attempts || {},
+      inProgress: loggedInUser.inProgress || {}
+    }));
+    localStorage.setItem("nmms_beed_active_user", JSON.stringify({
+      uid: loggedInUser.uid,
+      udise: loggedInUser.udise,
+      name: loggedInUser.name,
+      taluka: loggedInUser.taluka
+    }));
+  }
+
+  function performLogout() {
+    localStorage.removeItem("nmms_beed_active_user");
+    location.reload();
+  }
+
+  // === DASHBOARD (5 NMMS TESTS) ===
+  function renderDashboard() {
+    currentScreen = 'dashboard';
+    history.replaceState({ screen: 'dashboard' }, "");
+
+    document.getElementById("registrationCard").style.display = "none";
+    document.getElementById("guidelinesArea").style.display = "none";
+    document.getElementById("testArena").style.display = "none";
+    document.getElementById("resultCertArea").style.display = "none";
+    document.getElementById("answerKeyArea").style.display = "none";
+    document.getElementById("dashboardArea").style.display = "block";
+    document.getElementById("headerTestTitle").innerText = SITE_DEFAULT_TITLE;
+
+    document.getElementById("displayStudentName").innerText = loggedInUser.name;
+    document.getElementById("displayStudentMeta").innerText = `UDISE: ${loggedInUser.udise} | तालुका: ${loggedInUser.taluka}`;
+    document.getElementById("adminPanelArea").style.display = isAdminMode ? "block" : "none";
+
+    const container = document.getElementById("testsScheduleList");
+    container.innerHTML = "";
+
+    EXAM_SCHEDULE.forEach((item, index) => {
+      // डिफॉल्ट सर्व ५ चाचण्या खुल्या (ॲडमिन कधीही लॉक/अनलॉक करू शकतो)
+      const isAccessible = globalUnlockedTests[item.id] !== undefined ? Boolean(globalUnlockedTests[item.id]) : true;
+      const savedEntry = loggedInUser.history && loggedInUser.history[item.id];
+      const inProg = loggedInUser.inProgress && loggedInUser.inProgress[item.id];
+      const userAttempts = (loggedInUser.attempts && loggedInUser.attempts[item.id]) || 0;
+      const isDone = !inProg && (userAttempts >= 1 || savedEntry !== undefined);
+
+      const colorScheme = TEST_CARD_COLORS[index % TEST_CARD_COLORS.length];
+      const card = document.createElement("div");
+      card.className = "test-item";
+      card.style.background = colorScheme.bg;
+      card.style.borderColor = colorScheme.border;
+
+      let badgeHtml = "";
+      if (isDone) {
+        const sc = typeof savedEntry === "object" ? savedEntry.score : savedEntry;
+        const mx = typeof savedEntry === "object" ? savedEntry.maxMarks : 180;
+        badgeHtml = `<span class="badge-attempt done">प्राप्त गुण: <b>${sc}</b> / ${mx} (प्रयत्न पूर्ण)</span>`;
+      } else if (inProg) {
+        badgeHtml = `<span class="badge-attempt" style="border-color:#0284c7; color:#0369a1;">चाचणी सुरू आहे (अर्धवट)</span>`;
+      } else {
+        badgeHtml = `<span class="badge-attempt">१ प्रयत्न उपलब्ध (Only 1 Attempt)</span>`;
+      }
+
+      let actionArea = "";
+      if (!isAccessible) {
+        actionArea = `<button class="btn-action btn-locked" style="margin-top:10px;">🔒 ही चाचणी सध्या लॉक आहे</button>`;
+      } else if (inProg) {
+        actionArea = `<button class="btn-action btn-resume" style="margin-top:10px;" onclick="resumeTest(${item.id})">⚡ अर्धवट चाचणी पूर्ण करा</button>`;
+      } else if (isDone) {
+        actionArea = `
+          <div style="margin-top:10px; display:flex; flex-direction:column; gap:7px; align-items:center;">
+            <button class="btn-action btn-locked" style="cursor:default;">🔒 एक प्रयत्न पूर्ण झाला</button>
+            <button class="btn-action" style="background:linear-gradient(135deg, #1e3a8a, #0284c7); color:#ffffff;" onclick="viewQuestionPaperOnly(${item.id})">
+              📖 प्रश्नपत्रिका व उत्तरसूची पहा
+            </button>
+          </div>`;
+      } else {
+        actionArea = `<div style="margin-top:10px;"><button class="btn-action btn-start" onclick="openTestGuideline(${item.id})">चाचणी सोडवा ➔</button></div>`;
+      }
+
+      const adminToggleHtml = isAdminMode
+        ? (isAccessible
+            ? `<button class="btn-toggle-admin" style="background:#dc2626; margin-top:10px;" onclick="toggleGlobalTestStatus(${item.id}, false)">🔒 Lock करा</button>`
+            : `<button class="btn-toggle-admin" style="background:#16a34a; margin-top:10px;" onclick="toggleGlobalTestStatus(${item.id}, true)">🔓 Unlock करा</button>`)
+        : "";
+
+      card.innerHTML = `
+        <div style="width:100%;">
+          <h4 style="font-weight:800; font-size:1.2rem; color:#0f2b48; margin-bottom:4px;">${escapeHtml(item.title)}</h4>
+          <span style="font-size:0.88rem; font-weight:700; color:#475569; display:block; margin-bottom:6px;">${escapeHtml(item.subtitle)}</span>
+          <div class="attempt-badge-container">${badgeHtml}</div>
+          ${actionArea}
+          ${adminToggleHtml}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // === ON-DEMAND STATIC JSON LOADER (0 Firebase bytes!) ===
+  async function loadExamJson(testId) {
+    if (loadedExams[testId]) return loadedExams[testId];
+    const meta = EXAM_SCHEDULE.find(t => t.id === testId);
+    if (!meta) throw new Error("चाचणी आढळली नाही.");
+    const res = await fetch(meta.file, { cache: "no-cache" });
+    if (!res.ok) throw new Error("प्रश्नपत्रिका फाईल सापडली नाही.");
+    const data = await res.json();
+    loadedExams[testId] = data;
+    return data;
+  }
+
+  function normalizeQuestions(rawData, testMeta) {
+    const rawList = Array.isArray(rawData) ? rawData : (rawData.questions || []);
+    const marksPerQ = Number(rawData.marksPerQuestion) || 1;
+
+    const questions = rawList.map((q, idx) => {
+      const id = Number(q.id || q.qId || (idx + 1));
+      let sec = (q.sec || q.section || "").toLowerCase().trim();
+      if (!sec || !SECTION_META[sec]) {
+        if (rawList.length <= 90) {
+          sec = "mat";
+        } else {
+          if (id <= 90) sec = "mat";
+          else if (id <= 125) sec = "sci";
+          else if (id <= 160) sec = "sst";
+          else sec = "math";
+        }
+      }
+
+      let correctIdx = 0;
+      const rawCorr = q.correct !== undefined ? q.correct : (q.answer !== undefined ? q.answer : (q.ans !== undefined ? q.ans : 0));
+      if (typeof rawCorr === "number") {
+        correctIdx = rawCorr;
+      } else if (typeof rawCorr === "string") {
+        const up = rawCorr.trim().toUpperCase();
+        const map = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        correctIdx = map[up] !== undefined ? map[up] : (parseInt(up, 10) || 0);
+      }
+
+      let options = [];
+      if (Array.isArray(q.options)) {
+        options = q.options.map(o => (typeof o === "object" && o !== null) ? (o.image || o.img || o.text || "") : String(o ?? ""));
+      } else {
+        options = [q.A || q.optA || "(A)", q.B || q.optB || "(B)", q.C || q.optC || "(C)", q.D || q.optD || "(D)"];
+      }
+
+      return {
+        id,
+        sec,
+        passage: q.passage || "",
+        text: q.text || q.question || q.qText || "",
+        problemFig: q.problemFig || q.image || q.fig || q.questionImage || "",
+        options,
+        correct: correctIdx,
+        exp: q.exp || q.explanation || q.solution || "अधिकृत उत्तरसूचीनुसार हा पर्याय योग्य आहे."
+      };
+    });
+
+    const secOrder = ["mat", "sci", "sst", "math", "sat"];
+    const presentSections = secOrder.filter(k => questions.some(q => q.sec === k));
+    const durationMinutes = Number(rawData.durationMinutes) || Math.max(10, questions.length);
+
+    return {
+      testId: rawData.testId || testMeta.id,
+      title: rawData.title || testMeta.title,
+      marksPerQuestion: marksPerQ,
+      maxMarks: questions.length * marksPerQ,
+      durationMinutes,
+      sections: presentSections,
+      questions
+    };
+  }
+
+  // === GUIDELINES & LAUNCH ===
+  async function openTestGuideline(testId) {
+    const att = (loggedInUser.attempts && loggedInUser.attempts[testId]) || 0;
+    const saved = loggedInUser.history && loggedInUser.history[testId];
+    if (att >= 1 || saved !== undefined) {
+      showToast("या चाचणीचा तुमचा प्रयत्न पूर्ण झाला आहे. उत्तरसूची पहा.");
+      return;
+    }
+
+    currentPendingTest = EXAM_SCHEDULE.find(t => t.id === testId);
+    if (!currentPendingTest) return;
+
+    try {
+      const raw = await loadExamJson(testId);
+      const parsed = normalizeQuestions(raw, currentPendingTest);
+
+      if (parsed.questions.length === 0) {
+        showToast("⏳ या चाचणीची प्रश्नपत्रिका (JSON फाईल) अद्याप अपलोड झालेली नाही. लवकरच उपलब्ध होईल!", 3800);
+        return;
+      }
+
+      document.getElementById("guideTestTitle").innerText = parsed.title;
+      document.getElementById("guideSummaryBar").innerText =
+        `⏱️ एकूण वेळ: ${parsed.durationMinutes} मिनिटे | 📝 एकूण प्रश्न: ${parsed.questions.length} | 🎯 एकूण गुण: ${parsed.maxMarks}`;
+
+      let rows = "";
+      parsed.sections.forEach(secKey => {
+        const cnt = parsed.questions.filter(q => q.sec === secKey).length;
+        const marks = cnt * parsed.marksPerQuestion;
+        rows += `<tr><td style="text-align:left; font-weight:600;">${SECTION_META[secKey].label}</td><td>${cnt}</td><td>${marks}</td></tr>`;
+      });
+      rows += `<tr style="background:#f8fafc; font-weight:800;"><td style="text-align:left;">एकूण (Total)</td><td>${parsed.questions.length}</td><td>${parsed.maxMarks}</td></tr>`;
+      document.getElementById("guideBreakdownBody").innerHTML = rows;
+
+      currentScreen = 'guidelines';
+      history.pushState({ screen: 'guidelines' }, "");
+      document.getElementById("dashboardArea").style.display = "none";
+      document.getElementById("guidelinesArea").style.display = "block";
+      window.scrollTo(0, 0);
+    } catch (err) {
+      showToast("प्रश्नपत्रिका लोड करताना अडचण आली. कृपया इंटरनेट तपासा.");
+    }
+  }
+
+  function cancelGuideline() {
+    currentPendingTest = null;
+    document.getElementById("guidelinesArea").style.display = "none";
+    renderDashboard();
+  }
+
+  async function startExamInstant() {
+    if (!currentPendingTest) return;
+    const btn = document.getElementById("btnStartRealExam");
+    btn.disabled = true;
+    btn.innerText = "चाचणी सुरू होत आहे...";
+
+    try {
+      const raw = await loadExamJson(currentPendingTest.id);
+      const parsed = normalizeQuestions(raw, currentPendingTest);
+      if (parsed.questions.length === 0) {
+        showToast("⏳ या चाचणीची प्रश्नपत्रिका अद्याप अपलोड झालेली नाही.");
+        cancelGuideline();
+        return;
+      }
+      document.getElementById("guidelinesArea").style.display = "none";
+      launchTestWithData(parsed, false);
+    } catch (err) {
+      showToast("चाचणी सुरू करताना अडचण आली.");
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "चाचणी सुरू करा ➔";
+    }
+  }
+
+  async function resumeTest(testId) {
+    currentPendingTest = EXAM_SCHEDULE.find(t => t.id === testId);
+    try {
+      const raw = await loadExamJson(testId);
+      const parsed = normalizeQuestions(raw, currentPendingTest);
+      if (parsed.questions.length === 0) {
+        showToast("⏳ प्रश्नपत्रिका उपलब्ध नाही.");
+        return;
+      }
+      launchTestWithData(parsed, true);
+    } catch (err) {
+      showToast("चाचणी सुरू करताना अडचण आली.");
+    }
+  }
+
+  function launchTestWithData(parsedData, isResume) {
+    let remTime = parsedData.durationMinutes * 60;
+    recordedChoices = {};
+
+    if (isResume && loggedInUser.inProgress && loggedInUser.inProgress[parsedData.testId]) {
+      const saved = loggedInUser.inProgress[parsedData.testId];
+      remTime = saved.remainingSeconds || remTime;
+      recordedChoices = saved.recordedChoices || {};
+      currentExamStartMs = saved.startMs || Date.now();
+      currentExamStartStr = saved.startTimeStr || new Date(currentExamStartMs).toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    } else {
+      currentExamStartMs = Date.now();
+      currentExamStartStr = new Date(currentExamStartMs).toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    }
+
+    currentQuizData = { ...parsedData, id: parsedData.testId, remainingSeconds: remTime };
+    activeSections = parsedData.sections;
+    selectedSection = activeSections[0] || 'mat';
+    currentScreen = 'exam';
+    history.pushState({ screen: 'exam' }, "");
+
+    document.getElementById("dashboardArea").style.display = "none";
+    document.getElementById("testArena").style.display = "block";
+    document.getElementById("activeExamLabel").innerText = parsedData.title;
+    document.getElementById("activeExamMeta").innerText = `${parsedData.questions.length} प्रश्न | ${parsedData.maxMarks} गुण | वेळ: ${parsedData.durationMinutes} मिनिटे`;
+    document.getElementById("headerTestTitle").innerText = `${parsedData.title} | विद्यार्थी: ${loggedInUser.name}`;
+
+    renderSectionTabs("examSectionTabs", activeSections, selectedSection, "displaySection");
+    displaySection(selectedSection);
+    runTimer();
+    window.scrollTo(0, 0);
+  }
+
+  function renderSectionTabs(containerId, sections, currentSec, clickFnName) {
+    const host = document.getElementById(containerId);
+    host.innerHTML = "";
+    sections.forEach(secKey => {
+      const cnt = currentQuizData.questions.filter(q => q.sec === secKey).length;
+      const meta = SECTION_META[secKey] || { label: secKey.toUpperCase(), activeClass: "active-mat" };
+      const btn = document.createElement("button");
+      btn.className = secKey === currentSec ? meta.activeClass : "";
+      btn.innerHTML = `<span>${meta.label}</span><span class="sec-sub">(${cnt} प्रश्न)</span>`;
+      btn.setAttribute("onclick", `${clickFnName}('${secKey}')`);
+      host.appendChild(btn);
+    });
+  }
+
+  function displaySection(secKey) {
+    selectedSection = secKey;
+    renderSectionTabs("examSectionTabs", activeSections, selectedSection, "displaySection");
+
+    const container = document.getElementById("questionsHost");
+    container.innerHTML = "";
+    const filtered = currentQuizData.questions.filter(q => q.sec === secKey);
+    let lastPassage = "";
+
+    filtered.forEach(q => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "question-card";
+
+      let pText = "";
+      if (q.passage && q.passage !== lastPassage) {
+        pText = `<div class="passage-box">${escapeHtml(q.passage)}</div>`;
+        lastPassage = q.passage;
+      }
+
+      let figHtml = "";
+      if (q.problemFig) {
+        const isImg = q.problemFig.startsWith("http") || q.problemFig.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(q.problemFig);
+        figHtml = `<div class="fig-box">${isImg ? `<img src="${q.problemFig}" loading="lazy" alt="प्रश्न आकृती">` : escapeHtml(q.problemFig)}</div>`;
+      }
+
+      let opts = '<div class="options-grid">';
+      q.options.forEach((opt, idx) => {
+        const isSel = recordedChoices[q.id] === idx ? "checked" : "";
+        const isImg = opt.startsWith("http") || opt.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(opt);
+        const optDisplay = isImg ? `<img src="${opt}" loading="lazy" style="max-height:46px; object-fit:contain;">` : `<span>${escapeHtml(opt)}</span>`;
+        opts += `<label class="opt-label"><input type="radio" name="q_${q.id}" value="${idx}" ${isSel} onchange="markAnswer(${q.id}, ${idx})">${optDisplay}</label>`;
+      });
+      opts += '</div>';
+
+      const cleanText = (q.text || "").replace(/^(प्रश्न|Question)\s*\d+[\s\.:\-\)]*/gi, "").trim() || q.text || "";
+      qDiv.innerHTML = `${pText}<div class="q-badge-box">प्रश्न ${q.id}</div><div class="q-text-content">${escapeHtml(cleanText)}</div>${figHtml}${opts}`;
+      container.appendChild(qDiv);
+    });
+
+    const idx = activeSections.indexOf(secKey);
+    const footerNav = document.getElementById("sectionNavFooter");
+    const prevBtn = idx > 0
+      ? `<button class="btn-nav-prev" onclick="goToSection('${activeSections[idx - 1]}')">⬅ मागील भाग</button>`
+      : `<div></div>`;
+    const nextBtn = idx < activeSections.length - 1
+      ? `<button class="btn-nav-next" onclick="goToSection('${activeSections[idx + 1]}')">पुढील भाग: ${SECTION_META[activeSections[idx + 1]].label} ➔</button>`
+      : `<button class="btn-main" style="background:var(--danger); width:auto; padding:10px 24px; margin-left:auto;" onclick="confirmSubmission()">चाचणी सबमिट करा ✓</button>`;
+
+    footerNav.innerHTML = prevBtn + nextBtn;
+  }
+
+  function goToSection(secKey) {
+    displaySection(secKey);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function markAnswer(qId, idx) {
+    recordedChoices[qId] = idx;
+    saveCurrentExamProgress();
+  }
+
+  function saveCurrentExamProgress() {
+    if (!currentQuizData || !loggedInUser) return;
+    loggedInUser.inProgress = loggedInUser.inProgress || {};
+    loggedInUser.inProgress[currentQuizData.id] = {
+      remainingSeconds: currentQuizData.remainingSeconds,
+      recordedChoices: recordedChoices,
+      startMs: currentExamStartMs,
+      startTimeStr: currentExamStartStr
+    };
+    saveUserVault();
+  }
+
+  function runTimer() {
+    clearInterval(quizInterval);
+    const updateClock = () => {
+      const m = Math.floor(currentQuizData.remainingSeconds / 60);
+      const s = currentQuizData.remainingSeconds % 60;
+      document.getElementById("clockDisplay").innerText = `${m}:${s < 10 ? "0" : ""}${s}`;
+    };
+    updateClock();
+    quizInterval = setInterval(() => {
+      currentQuizData.remainingSeconds--;
+      updateClock();
+      if (currentQuizData.remainingSeconds <= 0) {
+        clearInterval(quizInterval);
+        finalizeEvaluation();
+      }
+    }, 1000);
+  }
+
+  function confirmSubmission() {
+    currentScreen = 'summary';
+    let rows = "";
+    let totalQ = 0, totalS = 0;
+
+    activeSections.forEach(secKey => {
+      const qs = currentQuizData.questions.filter(q => q.sec === secKey);
+      const solved = qs.filter(q => recordedChoices[q.id] !== undefined).length;
+      const rem = qs.length - solved;
+      totalQ += qs.length;
+      totalS += solved;
+      rows += `<tr>
+        <td style="text-align:left; font-weight:700;">${SECTION_META[secKey].label}</td>
+        <td>${qs.length}</td>
+        <td><span class="badge-solved">${solved}</span></td>
+        <td><span class="${rem > 0 ? 'badge-unsolved' : 'badge-solved'}">${rem}</span></td>
+      </tr>`;
+    });
+
+    document.getElementById("summaryTableBody").innerHTML = rows;
+    const totalRem = totalQ - totalS;
+    const alertBox = document.getElementById("summaryAlertBox");
+    if (totalRem > 0) {
+      alertBox.style.background = "#fef2f2";
+      alertBox.style.color = "#991b1b";
+      alertBox.innerHTML = `⚠️ तुमचे अद्याप <b>${totalRem}</b> प्रश्न सोडवायचे बाकी आहेत!`;
+    } else {
+      alertBox.style.background = "#ecfdf5";
+      alertBox.style.color = "#065f46";
+      alertBox.innerHTML = `🌟 तुम्ही सर्व <b>${totalQ}</b> प्रश्न सोडवले आहेत.`;
+    }
+    document.getElementById("summaryModalOverlay").style.display = "flex";
+  }
+
+  function closeSummaryModal() {
+    currentScreen = 'exam';
+    document.getElementById("summaryModalOverlay").style.display = "none";
+  }
+
+  function executeFinalSubmission() {
+    document.getElementById("summaryModalOverlay").style.display = "none";
+    finalizeEvaluation();
+  }
+
+  // === EVALUATION & QUOTA-SAFE SINGLE PUT TO FIREBASE ===
+  function finalizeEvaluation() {
+    clearInterval(quizInterval);
+    const marksPerQ = currentQuizData.marksPerQuestion || 1;
+    let totalCorrect = 0;
+    let reportRows = "";
+
+    activeSections.forEach(secKey => {
+      const qs = currentQuizData.questions.filter(q => q.sec === secKey);
+      let corr = 0;
+      qs.forEach(q => { if (recordedChoices[q.id] === q.correct) corr++; });
+      totalCorrect += corr;
+      const secMarks = corr * marksPerQ;
+      const secMax = qs.length * marksPerQ;
+      reportRows += `<tr><td style="text-align:left; font-weight:600;">${SECTION_META[secKey].label}</td><td>${qs.length}</td><td>${corr}</td><td>${secMarks} / ${secMax}</td></tr>`;
+    });
+
+    const totalMarks = totalCorrect * marksPerQ;
+    const maxMarks = currentQuizData.maxMarks || (currentQuizData.questions.length * marksPerQ);
+    const perc = maxMarks > 0 ? ((totalMarks / maxMarks) * 100).toFixed(1) : "0.0";
+
+    reportRows += `<tr style="background:#f1f5f9; font-weight:800;"><td style="text-align:left;">एकूण (Total)</td><td>${currentQuizData.questions.length}</td><td>${totalCorrect}</td><td>${totalMarks} / ${maxMarks}</td></tr>`;
+
+    const endMs = Date.now();
+    const startMs = currentExamStartMs || endMs;
+    const diffSec = Math.max(1, Math.round((endMs - startMs) / 1000));
+    const startStr = currentExamStartStr || new Date(startMs).toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    const endStr = new Date(endMs).toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+
+    const testId = currentQuizData.id;
+    loggedInUser.history = loggedInUser.history || {};
+    loggedInUser.attempts = loggedInUser.attempts || {};
+    loggedInUser.attempts[testId] = (loggedInUser.attempts[testId] || 0) + 1;
+    loggedInUser.history[testId] = { score: totalMarks, maxMarks: maxMarks, percentage: perc };
+    if (loggedInUser.inProgress) delete loggedInUser.inProgress[testId];
+    saveUserVault();
+
+    // Quota-Safe: चाचणी निहाय नोडवर (/nmms/results/t{id}/{uid}) अत्यंत लहान (~140 bytes) सिंगल PUT!
+    const compactResult = {
+      u: loggedInUser.udise,
+      n: loggedInUser.name,
+      t: loggedInUser.taluka,
+      s: totalMarks,
+      m: maxMarks,
+      p: perc,
+      st: startStr,
+      et: endStr,
+      d: diffSec,
+      ts: endMs
+    };
+    fetch(`${DB_ROOT}/results/t${testId}/${encodeURIComponent(loggedInUser.uid)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(compactResult)
+    }).catch(() => {});
+
+    currentScreen = 'result';
+    document.getElementById("testArena").style.display = "none";
+    document.getElementById("resultCertArea").style.display = "block";
+    document.getElementById("resultTestTitleHeader").innerText = currentQuizData.title;
+    document.getElementById("cScore").innerText = totalMarks;
+    document.getElementById("cMaxMarks").innerText = maxMarks;
+    document.getElementById("cPerc").innerText = perc;
+    document.getElementById("cReportCardBody").innerHTML = reportRows;
+
+    loadConfettiLib().then(cf => {
+      if (!cf) return;
+      const end = Date.now() + 3500;
+      const iv = setInterval(() => {
+        if (Date.now() > end) return clearInterval(iv);
+        cf({ particleCount: 35, spread: 80, origin: { y: 0.6 } });
+      }, 300);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // === ANSWER KEY & REVIEW (0 Firebase reads!) ===
+  function showAnswerKeyView() {
+    akReviewOnlyMode = false;
+    currentScreen = 'answerkey';
+    document.getElementById("resultCertArea").style.display = "none";
+    document.getElementById("answerKeyArea").style.display = "block";
+    document.getElementById("akTitle").innerText = `${currentQuizData.title} - सविस्तर उत्तरपत्रिका`;
+    document.getElementById("akSubtitle").innerText = `एकूण प्रश्न: ${currentQuizData.questions.length}`;
+    const backBtn = document.getElementById("akBackBtn");
+    backBtn.innerText = "निकाल पानावर जा";
+    backBtn.onclick = backToResult;
+    displayAkSection(activeSections[0] || 'mat');
+    window.scrollTo(0, 0);
+  }
+
+  function backToResult() {
+    currentScreen = 'result';
+    document.getElementById("answerKeyArea").style.display = "none";
+    document.getElementById("resultCertArea").style.display = "block";
+    window.scrollTo(0, 0);
+  }
+
+  async function viewQuestionPaperOnly(testId) {
+    const meta = EXAM_SCHEDULE.find(t => t.id === testId);
+    try {
+      const raw = await loadExamJson(testId);
+      const parsed = normalizeQuestions(raw, meta);
+      if (parsed.questions.length === 0) {
+        showToast("⏳ या चाचणीची प्रश्नपत्रिका अद्याप उपलब्ध नाही.");
+        return;
+      }
+      currentQuizData = { ...parsed, id: parsed.testId };
+      activeSections = parsed.sections;
+      recordedChoices = {};
+      akReviewOnlyMode = true;
+      currentScreen = 'answerkey';
+
+      document.getElementById("dashboardArea").style.display = "none";
+      document.getElementById("answerKeyArea").style.display = "block";
+      document.getElementById("akTitle").innerText = `${parsed.title} - अधिकृत उत्तरसूची व प्रश्नपत्रिका`;
+      document.getElementById("akSubtitle").innerText = `एकूण प्रश्न: ${parsed.questions.length} | वाचन व रिव्हिजन मोड`;
+      const backBtn = document.getElementById("akBackBtn");
+      backBtn.innerText = "⬅ डॅशबोर्डवर परत जा";
+      backBtn.onclick = renderDashboard;
+
+      displayAkSection(activeSections[0] || 'mat');
+      window.scrollTo(0, 0);
+    } catch (e) {
+      showToast("प्रश्नपत्रिका लोड करताना त्रुटी आली.");
+    }
+  }
+
+  function displayAkSection(secKey) {
+    akSelectedSection = secKey;
+    renderSectionTabs("akSectionTabs", activeSections, akSelectedSection, "displayAkSection");
+
+    const container = document.getElementById("akQuestionsHost");
+    container.innerHTML = "";
+    const filtered = currentQuizData.questions.filter(q => q.sec === secKey);
+    let lastPassage = "";
+
+    filtered.forEach(q => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "question-card";
+
+      let pText = "";
+      if (q.passage && q.passage !== lastPassage) {
+        pText = `<div class="passage-box">${escapeHtml(q.passage)}</div>`;
+        lastPassage = q.passage;
+      }
+
+      let figHtml = "";
+      if (q.problemFig) {
+        const isImg = q.problemFig.startsWith("http") || q.problemFig.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(q.problemFig);
+        figHtml = `<div class="fig-box">${isImg ? `<img src="${q.problemFig}" loading="lazy" alt="प्रश्न आकृती">` : escapeHtml(q.problemFig)}</div>`;
+      }
+
+      let optsGrid = '<div class="options-grid">';
+      q.options.forEach((opt, idx) => {
+        let optClass = idx === q.correct ? "ak-correct" : "";
+        let badge = idx === q.correct ? ' <b style="color:#15803d; margin-left:auto;">✓ अचूक</b>' : "";
+        if (!akReviewOnlyMode && recordedChoices[q.id] === idx) {
+          optClass += " ak-student-choice";
+          badge = ' <b style="color:var(--accent); margin-left:6px;">[तुमचे उत्तर]</b>' + badge;
+        }
+        const isImg = opt.startsWith("http") || opt.startsWith("data:") || /\.(png|jpe?g|webp|svg)$/i.test(opt);
+        const optDisplay = isImg ? `<img src="${opt}" loading="lazy" style="max-height:42px; object-fit:contain;">` : `<span>${escapeHtml(opt)}</span>`;
+        optsGrid += `<div class="opt-label ${optClass}">${optDisplay}${badge}</div>`;
+      });
+      optsGrid += '</div>';
+
+      const cleanText = (q.text || "").replace(/^(प्रश्न|Question)\s*\d+[\s\.:\-\)]*/gi, "").trim() || q.text || "";
+      qDiv.innerHTML = `
+        ${pText}
+        <div class="q-badge-box">प्रश्न ${q.id}</div>
+        <div class="q-text-content">${escapeHtml(cleanText)}</div>
+        ${figHtml}
+        ${optsGrid}
+        <div class="exp-box">💡 <b>स्पष्टीकरण:</b> ${escapeHtml(q.exp)}</div>
+      `;
+      container.appendChild(qDiv);
+    });
+  }
+
+  // === FEEDBACK ===
+  function submitStudentFeedback() {
+    const feedbackText = document.getElementById("studentFeedbackInput").value.trim();
+    if (!feedbackText) { showToast("कृपया तुमचा अभिप्राय किंवा सूचना लिहा."); return; }
+
+    const payload = {
+      u: loggedInUser.udise,
+      n: loggedInUser.name,
+      t: loggedInUser.taluka,
+      tt: currentQuizData ? currentQuizData.title : "सामान्य अभिप्राय",
+      f: feedbackText,
+      ts: Date.now()
+    };
+
+    fetch(`${DB_ROOT}/comments.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      showToast("तुमचा अभिप्राय यशस्वीरीत्या पाठवला गेला. धन्यवाद!");
+      document.getElementById("studentFeedbackInput").value = "";
+    }).catch(() => showToast("अभिप्राय पाठवताना तांत्रिक अडचण आली."));
+  }
+
+  // === ADMIN MODE (QUOTA-SAFE ON-DEMAND) ===
+  function openAdminPrompt() {
+    if (isAdminMode) return;
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("adminPinModal").style.display = "flex";
+    setTimeout(() => document.getElementById("adminPinInput").focus(), 60);
+  }
+
+  function closeAdminPinModal() {
+    document.getElementById("adminPinModal").style.display = "none";
+  }
+
+  function verifyAdminPin() {
+    const pin = document.getElementById("adminPinInput").value.trim();
+    if (pin === "3506") {
+      closeAdminPinModal();
+      isAdminMode = true;
+      document.getElementById("adminStatusBadge").style.display = "block";
+      showToast("NMMS ॲडमिन मोड सक्रिय झाला!");
+      if (!loggedInUser) {
+        loggedInUser = { uid: "admin_preview", udise: "27270000000", name: "ॲडमिन", taluka: "बीड", history: {}, attempts: {}, inProgress: {} };
+      }
+      renderDashboard();
+      // Shallow count: फक्त एकूण संख्या (~अत्यल्प बाईट्स)
+      fetch(`${DB_ROOT}/students.json?shallow=true`)
+        .then(r => r.json())
+        .then(d => {
+          document.getElementById("adminTotalStudentsBadge").innerText = d ? Object.keys(d).length : 0;
+        }).catch(() => {});
+    } else {
+      showToast("चुकीचा पिन!");
+    }
+  }
+
+  async function exitAdminMode() {
+    if (await customConfirm("ॲडमिन मोडमधून बाहेर पडायचे आहे का?")) {
+      isAdminMode = false;
+      document.getElementById("adminStatusBadge").style.display = "none";
+      renderDashboard();
+    }
+  }
+
+  function toggleGlobalTestStatus(testId, shouldUnlock) {
+    globalUnlockedTests[testId] = shouldUnlock;
+    try { sessionStorage.setItem("nmms_locks_cache_v1", JSON.stringify({ ts: Date.now(), data: globalUnlockedTests })); } catch (e) {}
+    renderDashboard();
+    fetch(`${DB_ROOT}/unlocked_tests/${testId}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(shouldUnlock)
+    }).then(() => showToast(`चाचणी क्र. ${testId} ${shouldUnlock ? 'अनलॉक' : 'लॉक'} झाली.`));
+  }
+
+  // === ADMIN: PER-TEST TOPPERS & SUSPICIOUS CHECK ===
+  function openAdminToppersModal() {
+    document.getElementById("adminToppersModal").style.display = "flex";
+    const sel = document.getElementById("adminTestSelector");
+    if (sel.children.length === 0) {
+      EXAM_SCHEDULE.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.innerText = t.title;
+        sel.appendChild(opt);
+      });
+    }
+    renderToppersTab();
+  }
+
+  function closeAdminToppersModal() {
+    document.getElementById("adminToppersModal").style.display = "none";
+  }
+
+  function switchToppersTab(tab) {
+    _activeToppersTab = tab;
+    const b1 = document.getElementById("tabBtnTop100");
+    const b2 = document.getElementById("tabBtnSuspicious");
+    if (tab === "top100") {
+      b1.style.background = "#1d4ed8"; b1.style.color = "#fff";
+      b2.style.background = "#f1f5f9"; b2.style.color = "#334155";
+    } else {
+      b2.style.background = "#dc2626"; b2.style.color = "#fff";
+      b1.style.background = "#f1f5f9"; b1.style.color = "#334155";
+    }
+    renderToppersTab();
+  }
+
+  function refreshSelectedTestResults() {
+    const testId = document.getElementById("adminTestSelector").value;
+    delete _cacheResultsByTest[testId];
+    if (_activeToppersTab === "suspicious") _cacheStudents = null;
+    renderToppersTab();
+  }
+
+  async function getResultsForTest(testId) {
+    if (_cacheResultsByTest[testId]) return _cacheResultsByTest[testId];
+    const res = await fetch(`${DB_ROOT}/results/t${testId}.json`);
+    const data = await res.json();
+    const list = data ? Object.entries(data).map(([k, v]) => ({ key: k, ...v })) : [];
+    list.sort((a, b) => (Number(b.s) || 0) - (Number(a.s) || 0) || (Number(a.d) || 999999) - (Number(b.d) || 999999));
+    _cacheResultsByTest[testId] = list;
+    return list;
+  }
+
+  function formatDur(sec) {
+    if (!sec) return "-";
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${m} मि. ${s} से.`;
+  }
+
+  async function renderToppersTab() {
+    const testId = document.getElementById("adminTestSelector").value;
+    const host = document.getElementById("toppersTableHost");
+    host.innerHTML = "<p style='text-align:center; padding:18px; color:#64748b;'>डेटा लोड होत आहे...</p>";
+
+    try {
+      const list = await getResultsForTest(testId);
+      if (list.length === 0) {
+        host.innerHTML = "<p style='text-align:center; padding:20px; color:#dc2626; font-weight:700;'>या चाचणीसाठी अद्याप निकाल उपलब्ध नाहीत.</p>";
+        return;
+      }
+
+      if (_activeToppersTab === "top100") {
+        const top = list.slice(0, 100);
+        let rows = "";
+        top.forEach((r, i) => {
+          const isFast = r.d && r.d < 1200;
+          rows += `<tr>
+            <td><input type="checkbox" class="topper-checkbox" value="${escapeHtml(r.key)}" style="width:17px; height:17px;"></td>
+            <td style="font-weight:800;">#${i + 1}</td>
+            <td style="text-align:left; font-weight:700;">${escapeHtml(r.n)}</td>
+            <td>${escapeHtml(r.u)}</td>
+            <td>${escapeHtml(r.t)}</td>
+            <td style="font-weight:800; color:#16a34a;">${r.s} / ${r.m || 180}</td>
+            <td>${r.p}%</td>
+            <td><span style="background:${isFast ? '#fee2e2' : '#dcfce7'}; color:${isFast ? '#b91c1c' : '#166534'}; padding:2px 7px; border-radius:6px; font-weight:700;">${formatDur(r.d)}</span></td>
+            <td><button onclick="deleteSingleResult('${testId}', '${escapeHtml(r.key)}')" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-weight:700;">डिलीट</button></td>
+          </tr>`;
+        });
+        host.innerHTML = `
+          <div style="margin-bottom:8px; font-size:0.86rem; color:#1e40af; font-weight:700;">एकूण चाचणी सोडवलेले विद्यार्थी: <b>${list.length}</b> (पहिले ${top.length} दाखवले)</div>
+          <table class="report-table" style="margin:0; font-size:0.86rem;">
+            <thead>
+              <tr>
+                <th><input type="checkbox" onclick="document.querySelectorAll('.topper-checkbox').forEach(c=>c.checked=this.checked)"></th>
+                <th>रँक</th><th style="text-align:left;">विद्यार्थ्याचे नाव</th><th>UDISE कोड</th><th>तालुका</th><th>गुण</th><th>टक्के</th><th>वेळ</th><th>कृती</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      } else {
+        if (!_cacheStudents) {
+          const sRes = await fetch(`${DB_ROOT}/students.json`);
+          _cacheStudents = (await sRes.json()) || {};
+        }
+        const flagged = [];
+        list.forEach(r => {
+          const st = _cacheStudents[r.key];
+          if (!st || !st.ts || !r.ts) return;
+          const gapMin = Math.round((r.ts - st.ts) / 60000);
+          if (gapMin >= 0 && gapMin <= 60 && parseFloat(r.p) >= 85) {
+            flagged.push({ ...r, regTs: st.ts, gapMin });
+          }
+        });
+
+        if (flagged.length === 0) {
+          host.innerHTML = "<div style='background:#f0fdf4; border:1px solid #86efac; padding:18px; border-radius:10px; text-align:center; color:#166534; font-weight:700;'>✅ नोंदणीनंतर १ तासाच्या आत ८५%+ गुण मिळवलेला संशयास्पद विद्यार्थी आढळला नाही.</div>";
+          return;
+        }
+        let rows = "";
+        flagged.forEach((r, i) => {
+          rows += `<tr style="background:#fff1f2;">
+            <td style="font-weight:800;">${i + 1}</td>
+            <td style="text-align:left; font-weight:700;">${escapeHtml(r.n)}</td>
+            <td>${escapeHtml(r.u)}</td>
+            <td>${escapeHtml(r.t)}</td>
+            <td style="font-weight:800; color:#dc2626;">${r.s} / ${r.m || 180} (${r.p}%)</td>
+            <td>${formatIndianTime(r.regTs)}</td>
+            <td>${formatIndianTime(r.ts)}</td>
+            <td><span style="background:#dc2626; color:#fff; padding:2px 8px; border-radius:6px; font-weight:700;">${r.gapMin} मि.</span></td>
+          </tr>`;
+        });
+        host.innerHTML = `
+          <table class="report-table" style="margin:0; font-size:0.86rem;">
+            <thead><tr><th>अ.क्र.</th><th style="text-align:left;">नाव</th><th>UDISE कोड</th><th>तालुका</th><th>गुण</th><th>नोंदणी वेळ</th><th>निकाल वेळ</th><th>अंतर</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      }
+    } catch (e) {
+      host.innerHTML = "<p style='text-align:center; color:red;'>डेटा लोड करताना त्रुटी आली.</p>";
+    }
+  }
+
+  async function deleteSingleResult(testId, key) {
+    if (!(await customConfirm("हा निकाल निश्चित डिलीट करायचा आहे का?"))) return;
+    await fetch(`${DB_ROOT}/results/t${testId}/${encodeURIComponent(key)}.json`, { method: "DELETE" });
+    delete _cacheResultsByTest[testId];
+    showToast("निकाल यशस्वीरीत्या डिलीट झाला.");
+    renderToppersTab();
+  }
+
+  async function deleteSelectedToppers() {
+    const testId = document.getElementById("adminTestSelector").value;
+    const boxes = document.querySelectorAll(".topper-checkbox:checked");
+    if (boxes.length === 0) { showToast("डिलीट करण्यासाठी किमान एक निकाल निवडा."); return; }
+    if (!(await customConfirm(`निवडलेले ${boxes.length} निकाल डिलीट करायचे आहेत का?`))) return;
+
+    await Promise.all(Array.from(boxes).map(cb =>
+      fetch(`${DB_ROOT}/results/t${testId}/${encodeURIComponent(cb.value)}.json`, { method: "DELETE" })
+    ));
+    delete _cacheResultsByTest[testId];
+    showToast("निवडलेले निकाल डिलीट झाले!");
+    renderToppersTab();
+  }
+
+  async function downloadActiveToppersExcel() {
+    const testId = document.getElementById("adminTestSelector").value;
+    const testMeta = EXAM_SCHEDULE.find(t => String(t.id) === String(testId));
+    try {
+      const [XLSX, list] = await Promise.all([loadXlsxLib(), getResultsForTest(testId)]);
+      if (list.length === 0) { showToast("डाउनलोडसाठी निकाल उपलब्ध नाहीत."); return; }
+
+      const wsData = [["रँक", "विद्यार्थ्याचे नाव", "UDISE कोड", "तालुका", "गुण", "एकूण गुण", "टक्केवारी", "चाचणी वेळ", "दिनांक व वेळ"]];
+      list.slice(0, 100).forEach((r, i) => {
+        wsData.push([i + 1, r.n || "-", r.u || "-", r.t || "-", r.s, r.m || 180, r.p + "%", formatDur(r.d), formatIndianTime(r.ts)]);
+      });
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "NMMS_Toppers");
+      XLSX.writeFile(wb, `NMMS_Test${testId}_Top100.xlsx`);
+    } catch (e) {
+      showToast("एक्सेल डाउनलोड करताना त्रुटी आली.");
+    }
+  }
+
+  // === ADMIN: SHALLOW TEST-WISE STATS (Ultra-Low Quota) ===
+  async function openTestWiseStatsModal() {
+    document.getElementById("testWiseStatsModal").style.display = "flex";
+    const host = document.getElementById("testWiseStatsHost");
+    host.innerHTML = "<p style='text-align:center; padding:20px; color:#64748b;'>मोजणी सुरू आहे (Shallow Mode)...</p>";
+
+    try {
+      const counts = await Promise.all(EXAM_SCHEDULE.map(async t => {
+        const res = await fetch(`${DB_ROOT}/results/t${t.id}.json?shallow=true`);
+        const data = await res.json();
+        return { title: t.title, count: data ? Object.keys(data).length : 0 };
+      }));
+
+      let rows = "";
+      let total = 0;
+      counts.forEach(c => {
+        total += c.count;
+        rows += `<tr><td style="text-align:left; font-weight:700;">${escapeHtml(c.title)}</td><td style="font-weight:800; color:#16a34a; font-size:1.05rem;">${c.count}</td></tr>`;
+      });
+      rows += `<tr style="background:#f1f5f9; font-weight:800;"><td style="text-align:left;">एकूण सोडवलेल्या चाचण्या</td><td>${total}</td></tr>`;
+
+      host.innerHTML = `<table class="report-table" style="margin:0;"><thead><tr><th style="text-align:left;">चाचणी</th><th>विद्यार्थी संख्या</th></tr></thead><tbody>${rows}</tbody></table>`;
+    } catch (e) {
+      host.innerHTML = "<p style='text-align:center; color:#dc2626;'>आकडेवारी लोड करताना त्रुटी आली.</p>";
+    }
+  }
+
+  // === ADMIN: REGISTERED STUDENTS ===
+  function openAdminRegisteredUsersModal() {
+    document.getElementById("adminRegisteredUsersModal").style.display = "flex";
+    loadRegisteredUsersTable();
+  }
+
+  function closeAdminRegisteredUsersModal() {
+    document.getElementById("adminRegisteredUsersModal").style.display = "none";
+  }
+
+  async function loadRegisteredUsersTable() {
+    const host = document.getElementById("registeredUsersTableHost");
+    host.innerHTML = "<p style='text-align:center; padding:18px; color:#64748b;'>विद्यार्थी यादी लोड होत आहे...</p>";
+    try {
+      if (!_cacheStudents) {
+        const res = await fetch(`${DB_ROOT}/students.json`);
+        _cacheStudents = (await res.json()) || {};
+      }
+      const entries = Object.entries(_cacheStudents).map(([k, v]) => ({ key: k, ...v }));
+      entries.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      document.getElementById("adminTotalStudentsBadge").innerText = entries.length;
+
+      if (entries.length === 0) {
+        host.innerHTML = "<p style='text-align:center; padding:20px; color:#dc2626; font-weight:700;'>अद्याप कोणताही विद्यार्थी नोंदणीकृत नाही.</p>";
+        return;
+      }
+
+      let rows = "";
+      entries.forEach((st, idx) => {
+        rows += `<tr>
+          <td><input type="checkbox" class="student-checkbox" value="${escapeHtml(st.key)}" style="width:17px; height:17px;"></td>
+          <td style="font-weight:800;">${idx + 1}</td>
+          <td style="text-align:left; font-weight:700;">${escapeHtml(st.n)}</td>
+          <td>${escapeHtml(st.u)}</td>
+          <td>${escapeHtml(st.t)}</td>
+          <td>${formatIndianTime(st.ts)}</td>
+          <td><button onclick="deleteRegisteredUserByKey('${escapeHtml(st.key)}')" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-weight:700;">डिलीट</button></td>
+        </tr>`;
+      });
+
+      host.innerHTML = `<table class="report-table" style="margin:0; font-size:0.86rem;">
+        <thead><tr>
+          <th><input type="checkbox" onclick="document.querySelectorAll('.student-checkbox').forEach(c=>c.checked=this.checked)"></th>
+          <th>अ.क्र.</th><th style="text-align:left;">विद्यार्थ्याचे नाव</th><th>UDISE कोड</th><th>तालुका</th><th>नोंदणी वेळ</th><th>कृती</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    } catch (e) {
+      host.innerHTML = "<p style='text-align:center; color:red;'>विद्यार्थी यादी लोड करताना त्रुटी आली.</p>";
+    }
+  }
+
+  async function deleteRegisteredUserByKey(key) {
+    if (!(await customConfirm("हा नोंदणीकृत विद्यार्थी डिलीट करायचा आहे का?"))) return;
+    await fetch(`${DB_ROOT}/students/${encodeURIComponent(key)}.json`, { method: "DELETE" });
+    if (_cacheStudents) delete _cacheStudents[key];
+    showToast("विद्यार्थी डिलीट झाला.");
+    loadRegisteredUsersTable();
+  }
+
+  async function deleteSelectedRegisteredUsers() {
+    const boxes = document.querySelectorAll(".student-checkbox:checked");
+    if (boxes.length === 0) { showToast("किमान एक विद्यार्थी निवडा."); return; }
+    if (!(await customConfirm(`निवडलेले ${boxes.length} विद्यार्थी डिलीट करायचे आहेत का?`))) return;
+
+    await Promise.all(Array.from(boxes).map(cb => {
+      if (_cacheStudents) delete _cacheStudents[cb.value];
+      return fetch(`${DB_ROOT}/students/${encodeURIComponent(cb.value)}.json`, { method: "DELETE" });
+    }));
+    showToast("निवडलेले विद्यार्थी डिलीट झाले!");
+    loadRegisteredUsersTable();
+  }
+
+  async function downloadSortedStudentsExcel() {
+    try {
+      const XLSX = await loadXlsxLib();
+      if (!_cacheStudents) {
+        const res = await fetch(`${DB_ROOT}/students.json`);
+        _cacheStudents = (await res.json()) || {};
+      }
+      const list = Object.values(_cacheStudents).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      if (list.length === 0) { showToast("नोंदणीकृत विद्यार्थी नाहीत."); return; }
+
+      const wsData = [["अ.क्र.", "विद्यार्थ्याचे नाव", "शाळेचा UDISE कोड", "तालुका", "नोंदणी वेळ"]];
+      list.forEach((st, idx) => wsData.push([idx + 1, st.n || "-", st.u || "-", st.t || "-", formatIndianTime(st.ts)]));
+
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "NMMS_Students");
+      XLSX.writeFile(wb, "NMMS_Registered_Students_ZP_Beed.xlsx");
+    } catch (e) {
+      showToast("एक्सेल डाउनलोड करताना त्रुटी आली.");
+    }
+  }
+
+  // === ADMIN: COMMENTS ===
+  async function openAdminCommentsModal() {
+    document.getElementById("adminCommentsModal").style.display = "flex";
+    const host = document.getElementById("commentsTableHost");
+    host.innerHTML = "<p style='text-align:center; padding:18px; color:#64748b;'>अभिप्राय लोड होत आहेत...</p>";
+    try {
+      const res = await fetch(`${DB_ROOT}/comments.json`);
+      const data = await res.json();
+      if (!data) {
+        host.innerHTML = "<p style='text-align:center; padding:20px; color:#dc2626; font-weight:700;'>अद्याप कोणतेही अभिप्राय नाहीत.</p>";
+        return;
+      }
+      const entries = Object.entries(data).reverse();
+      let rows = "";
+      entries.forEach(([key, cm], idx) => {
+        rows += `<tr>
+          <td style="font-weight:800;">${idx + 1}</td>
+          <td style="text-align:left; font-weight:700;">${escapeHtml(cm.n)}</td>
+          <td>${escapeHtml(cm.u)}</td>
+          <td>${escapeHtml(cm.tt)}</td>
+          <td style="text-align:left; color:#1e3a8a;">${escapeHtml(cm.f)}</td>
+          <td>${formatIndianTime(cm.ts)}</td>
+          <td><button onclick="deleteCommentEntry('${escapeHtml(key)}')" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-weight:700;">डिलीट</button></td>
+        </tr>`;
+      });
+      host.innerHTML = `<table class="report-table" style="margin:0; font-size:0.86rem;">
+        <thead><tr><th>अ.क्र.</th><th style="text-align:left;">नाव</th><th>UDISE</th><th>चाचणी</th><th style="text-align:left;">अभिप्राय</th><th>वेळ</th><th>कृती</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    } catch (e) {
+      host.innerHTML = "<p style='text-align:center; color:red;'>अभिप्राय लोड करताना त्रुटी आली.</p>";
+    }
+  }
+
+  async function deleteCommentEntry(key) {
+    if (!(await customConfirm("हा अभिप्राय डिलीट करायचा आहे का?"))) return;
+    await fetch(`${DB_ROOT}/comments/${encodeURIComponent(key)}.json`, { method: "DELETE" });
+    showToast("अभिप्राय डिलीट झाला.");
+    openAdminCommentsModal();
+  }
+</script>
+</body>
+</html>
